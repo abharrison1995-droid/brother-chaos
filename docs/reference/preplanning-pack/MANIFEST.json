@@ -1,0 +1,17 @@
+{
+  "package": "BROTHER_CHAOS_PREPLANNING_PACK",
+  "files": [
+    "README.md",
+    "00_PROJECT_CANON.md",
+    "01_LOCKED_DECISIONS.md",
+    "02_PROTOTYPE_0_SCOPE.md",
+    "03_ARCHITECTURE_PRINCIPLES.md",
+    "04_PHASE_01_04_IMPLEMENTATION_BRIEF.md",
+    "05_POST_PHASE_01_04_REVIEW_BRIEF.md",
+    "06_DECISION_REGISTER.md",
+    "07_OPEN_QUESTIONS.md",
+    "08_AGENT_HANDOFF_TEMPLATE.md",
+    "AGENT_ORGANISER_PROMPT.md"
+  ],
+  "purpose": "Pre-planning, Phase 1-4 implementation brief, review brief, and project governance support."
+}

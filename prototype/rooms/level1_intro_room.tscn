@@ -1,0 +1,66 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://prototype/rooms/level1_intro_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://core/narrative/narrative_sequence_runner.gd" id="2_runner"]
+[ext_resource type="Script" path="res://core/narrative/narrative_trigger_area.gd" id="3_trigger"]
+[ext_resource type="PackedScene" path="res://prototype/narrative/mama_kuo_presentation.tscn" id="4_mama"]
+[ext_resource type="PackedScene" path="res://core/narrative/dialogue_box.tscn" id="5_dialogue_box"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(1500, 48)
+
+[sub_resource type="RectangleShape2D" id="TriggerShape"]
+size = Vector2(90, 160)
+
+[node name="Level1IntroRoom" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Background" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1600, 0, 1600, 900, 0, 900)
+color = Color(0.10, 0.12, 0.16, 1)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(800, 470)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Visual" type="Polygon2D" parent="Floor"]
+polygon = PackedVector2Array(-750, -24, 750, -24, 750, 24, -750, 24)
+color = Color(0.24, 0.28, 0.34, 1)
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="NarrativeSequenceRunner" type="Node" parent="."]
+script = ExtResource("2_runner")
+
+[node name="IntroTrigger" type="Area2D" parent="."]
+position = Vector2(760, 390)
+script = ExtResource("3_trigger")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IntroTrigger"]
+shape = SubResource("TriggerShape")
+
+[node name="MamaKuo" parent="." instance=ExtResource("4_mama")]
+position = Vector2(900, 390)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 900.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="NarrativeDebugLabel" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 84.0
+offset_right = 480.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Narrative active: false"
+
+[node name="DialogueBox" parent="CanvasLayer" instance=ExtResource("5_dialogue_box")]

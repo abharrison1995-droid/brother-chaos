@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+attack_id = &"fast_street_cat_quick_swipe"
+damage = 12.0
+startup_time = 0.10
+active_time = 0.06
+recovery_time = 0.16
+hitbox_size = Vector2(44, 30)
+hitbox_offset = Vector2(30, -2)
+knockback = Vector2(140, -30)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+attack_id = &"void_ground_2"
+damage = 11.0
+startup_time = 0.08
+active_time = 0.08
+recovery_time = 0.18
+combo_queue_window = 0.30
+hitbox_size = Vector2(52, 32)
+hitbox_offset = Vector2(39, -2)
+knockback = Vector2(165, -38)
+movement_impulse = Vector2(48, 0)
+hitstop_duration = 0.04

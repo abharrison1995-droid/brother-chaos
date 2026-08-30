@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NarrativeSequence" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://core/narrative/narrative_sequence.gd" id="1"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/10_control_lock.tres" id="2"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/20_camera_focus_mama.tres" id="3"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/21_mama_appear.tres" id="4"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/30_mama_warning.tres" id="5"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/31_mama_identify.tres" id="6"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/32_mama_disappear.tres" id="7"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/40_camera_focus_jabba.tres" id="8"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/41_reveal_hold.tres" id="9"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/50_camera_restore.tres" id="10"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/51_control_unlock.tres" id="11"]
+[ext_resource type="Resource" path="res://data/narrative/jabba_prefight/60_encounter_start_trigger.tres" id="12"]
+
+[resource]
+script = ExtResource("1")
+sequence_id = &"jabba_prefight"
+beats = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12")]
+one_shot = true

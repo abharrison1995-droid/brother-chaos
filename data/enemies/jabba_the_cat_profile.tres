@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="JabbaProfile" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/enemy/jabba_profile.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/jabba_swat_attack.tres" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/jabba_slam_attack.tres" id="3"]
+[ext_resource type="Resource" path="res://data/enemies/jabba_charge_attack.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+max_health = 900
+movement_speed = 60.0
+acceleration = 420.0
+detection_range = 520.0
+attack_range = 130.0
+target_switch_hysteresis = 60.0
+hit_reaction_duration = 0.22
+maximum_launches_before_resistance = 0
+respawn_delay = 2.0
+knockback_resistance = 0.15
+launchable = false
+swat_attack = ExtResource("2")
+slam_attack = ExtResource("3")
+charge_attack = ExtResource("4")
+swat_range = 130.0
+slam_range = 260.0
+charge_min_range = 240.0
+attack_cooldown = 0.6
+reposition_duration = 0.5
+reposition_speed = 70.0
+charge_speed = 320.0
+sprite_sheet_path = "res://assets/sprites/enemies/jabba_master_spritesheet_128x128.png"
+sprite_idle_row = 0
+sprite_idle_frames = 8
+sprite_walk_row = 1
+sprite_walk_frames = 8
+sprite_hurt_row = 4
+sprite_hurt_frames = 4
+sprite_dead_row = 5
+sprite_dead_frames = 6
+sprite_slam_row = 2
+sprite_slam_frames = 7
+sprite_charge_row = 3
+sprite_charge_frames = 6

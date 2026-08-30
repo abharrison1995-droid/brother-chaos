@@ -1,0 +1,79 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://core/combat/combat_component.gd" id="2_combat"]
+[ext_resource type="Script" path="res://core/combat/hitbox_component.gd" id="3_hitbox"]
+[ext_resource type="Script" path="res://core/health/health_component.gd" id="4_health"]
+[ext_resource type="Script" path="res://core/revive/revive_component.gd" id="5_revive"]
+[ext_resource type="Script" path="res://core/combat/hurtbox_component.gd" id="6_hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(34, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_player"]
+font_size = 14
+outline_size = 2
+outline_color = Color(0.05, 0.05, 0.05, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(34, 48)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="BodyVisual" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-17, -24, 17, -24, 17, 24, -17, 24)
+color = Color(0.9, 0.64, 0.29, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -30)
+scale = Vector2(1.4, 1.4)
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_player")
+
+[node name="DebugLabel" type="Label" parent="."]
+offset_left = -72.0
+offset_top = -48.0
+offset_right = 72.0
+offset_bottom = -28.0
+text = "Player"
+label_settings = SubResource("LabelSettings_player")
+horizontal_alignment = 1
+
+[node name="LocalCamera" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="CombatComponent" type="Node2D" parent="."]
+script = ExtResource("2_combat")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="ReviveComponent" type="Node" parent="."]
+script = ExtResource("5_revive")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("6_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="Hitbox" type="Area2D" parent="CombatComponent"]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("3_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombatComponent/Hitbox"]
+shape = SubResource("RectangleShape2D_hitbox")

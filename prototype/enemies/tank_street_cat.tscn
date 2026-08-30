@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://prototype/enemies/basic_melee_enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://core/enemy/enemy_health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://core/combat/combat_component.gd" id="3_combat"]
+[ext_resource type="Script" path="res://core/combat/hitbox_component.gd" id="4_hitbox"]
+[ext_resource type="Script" path="res://core/combat/hurtbox_component.gd" id="5_hurtbox"]
+[ext_resource type="Resource" path="res://data/enemies/tank_street_cat_profile.tres" id="6_profile"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(38, 52)
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(38, 52)
+[sub_resource type="RectangleShape2D" id="hit_shape"]
+size = Vector2(1, 1)
+
+[node name="TankStreetCat" type="CharacterBody2D"]
+script = ExtResource("1_enemy")
+profile = ExtResource("6_profile")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body_shape")
+[node name="BodyVisual" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(0, -10)
+polygon = PackedVector2Array(-19, -26, 19, -26, 19, 26, -19, 26)
+color = Color(0.30, 0.32, 0.38, 0.95)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -30)
+scale = Vector2(1.4, 1.4)
+texture_filter = 1
+[node name="DebugLabel" type="Label" parent="."]
+offset_left = -150.0
+offset_top = -54.0
+offset_right = 150.0
+offset_bottom = -30.0
+horizontal_alignment = 1
+[node name="EnemyHealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+[node name="CombatComponent" type="Node2D" parent="."]
+script = ExtResource("3_combat")
+[node name="Hitbox" type="Area2D" parent="CombatComponent"]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("4_hitbox")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombatComponent/Hitbox"]
+shape = SubResource("hit_shape")
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("5_hurtbox")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("hurt_shape")

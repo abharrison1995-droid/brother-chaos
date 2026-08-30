@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+attack_id = &"jabba_body_roll_charge"
+damage = 16.0
+startup_time = 0.35
+active_time = 0.6
+recovery_time = 0.55
+hitbox_size = Vector2(118, 86)
+hitbox_offset = Vector2(74, 0)
+knockback = Vector2(280, -70)

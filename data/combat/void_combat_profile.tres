@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterCombatProfile" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/combat/character_combat_profile.gd" id="1"]
+[ext_resource type="Resource" path="res://data/combat/void/ground_attack_1.tres" id="2"]
+[ext_resource type="Resource" path="res://data/combat/void/ground_attack_2.tres" id="3"]
+[ext_resource type="Resource" path="res://data/combat/void/ground_attack_3.tres" id="4"]
+[ext_resource type="Resource" path="res://data/combat/void/upperclaw.tres" id="5"]
+[ext_resource type="Resource" path="res://data/combat/void/aerial_normal.tres" id="6"]
+[ext_resource type="Resource" path="res://data/combat/void/slam.tres" id="7"]
+
+[resource]
+script = ExtResource("1")
+character_id = &"void"
+grounded_combo = [ExtResource("2"), ExtResource("3"), ExtResource("4")]
+upperclaw = ExtResource("5")
+aerial_normal = ExtResource("6")
+slam = ExtResource("7")

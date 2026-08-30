@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+attack_id = &"butters_aerial"
+damage = 23.0
+startup_time = 0.17
+active_time = 0.12
+recovery_time = 0.34
+hitbox_size = Vector2(66, 42)
+hitbox_offset = Vector2(42, 5)
+knockback = Vector2(290, 55)
+movement_impulse = Vector2(35, -55)
+gravity_scale_during_attack = 0.78
+hitstop_duration = 0.08
+allowed_in_air = true
+allowed_on_ground = false

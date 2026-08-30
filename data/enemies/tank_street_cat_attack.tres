@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+attack_id = &"tank_street_cat_heavy_swat"
+damage = 34.0
+startup_time = 0.50
+active_time = 0.14
+recovery_time = 0.62
+hitbox_size = Vector2(72, 52)
+hitbox_offset = Vector2(46, -6)
+knockback = Vector2(380, -110)

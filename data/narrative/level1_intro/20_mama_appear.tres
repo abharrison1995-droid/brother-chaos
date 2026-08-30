@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterPresentationBeat" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/narrative/character_presentation_beat.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+character_id = &"mama_kuo"
+visible = true
+facing = -1.0
+telepathic_style = true

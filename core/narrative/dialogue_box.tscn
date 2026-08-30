@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/narrative/dialogue_box.gd" id="1_box"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_speaker"]
+font_size = 24
+outline_size = 2
+outline_color = Color(0.05, 0.05, 0.05, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_text"]
+font_size = 28
+outline_size = 2
+outline_color = Color(0.05, 0.05, 0.05, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_telepathic"]
+font_size = 18
+font_color = Color(0.75, 0.65, 1, 1)
+outline_size = 2
+outline_color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="DialogueBox" type="CanvasLayer"]
+script = ExtResource("1_box")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 12
+anchor_top = 0.62
+anchor_right = 1.0
+anchor_bottom = 0.95
+offset_left = 40.0
+offset_right = -40.0
+
+[node name="SpeakerLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 14.0
+offset_right = -28.0
+offset_bottom = 46.0
+text = "Speaker"
+label_settings = SubResource("LabelSettings_speaker")
+
+[node name="TelepathicLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 46.0
+offset_right = -28.0
+offset_bottom = 70.0
+text = "TELEPATHIC"
+visible = false
+label_settings = SubResource("LabelSettings_telepathic")
+
+[node name="TextLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 76.0
+offset_right = -28.0
+offset_bottom = -54.0
+autowrap_mode = 3
+text = "Dialogue text"
+label_settings = SubResource("LabelSettings_text")
+
+[node name="AdvanceButton" type="Button" parent="Panel"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+text = "Tap to continue -->"

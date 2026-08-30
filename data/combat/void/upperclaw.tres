@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+attack_id = &"void_upperclaw"
+damage = 14.0
+startup_time = 0.10
+active_time = 0.10
+recovery_time = 0.24
+hitbox_size = Vector2(38, 70)
+hitbox_offset = Vector2(24, -39)
+knockback = Vector2(115, -55)
+launch_force = 470.0
+movement_impulse = Vector2(0, -330)
+hitstop_duration = 0.05

@@ -1,0 +1,215 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://prototype/rooms/level1_vertical_slice.gd" id="1_room"]
+[ext_resource type="Script" path="res://core/narrative/narrative_sequence_runner.gd" id="2_runner"]
+[ext_resource type="Script" path="res://core/narrative/narrative_trigger_area.gd" id="3_trigger"]
+[ext_resource type="PackedScene" path="res://prototype/narrative/mama_kuo_presentation.tscn" id="4_mama"]
+[ext_resource type="PackedScene" path="res://core/narrative/dialogue_box.tscn" id="5_dialogue"]
+[ext_resource type="PackedScene" path="res://prototype/enemies/fast_street_cat.tscn" id="6_fast"]
+[ext_resource type="PackedScene" path="res://prototype/enemies/tank_street_cat.tscn" id="7_tank"]
+[ext_resource type="PackedScene" path="res://prototype/enemies/ranged_street_cat.tscn" id="8_ranged"]
+[ext_resource type="PackedScene" path="res://prototype/enemies/jabba_the_cat.tscn" id="9_jabba"]
+[ext_resource type="PackedScene" path="res://core/encounter/encounter_health_bar.tscn" id="10_bar"]
+[ext_resource type="Script" path="res://core/encounter/encounter_region.gd" id="11_region"]
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(7000, 48)
+[sub_resource type="RectangleShape2D" id="platform_wide"]
+size = Vector2(330, 30)
+[sub_resource type="RectangleShape2D" id="platform_small"]
+size = Vector2(190, 30)
+[sub_resource type="RectangleShape2D" id="trigger"]
+size = Vector2(110, 190)
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(40, 780)
+
+[node name="Level1VerticalSlice" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Background" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 7000, 0, 7000, 900, 0, 900)
+color = Color(0.09, 0.11, 0.15, 1)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(3500, 470)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("floor")
+[node name="Visual" type="Polygon2D" parent="Floor"]
+polygon = PackedVector2Array(-3500, -24, 3500, -24, 3500, 24, -3500, 24)
+color = Color(0.24, 0.28, 0.34, 1)
+
+[node name="VerticalPlatforms" type="Node2D" parent="."]
+[node name="P1" type="StaticBody2D" parent="VerticalPlatforms"]
+position = Vector2(2220, 360)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VerticalPlatforms/P1"]
+shape = SubResource("platform_small")
+[node name="Visual" type="Polygon2D" parent="VerticalPlatforms/P1"]
+polygon = PackedVector2Array(-95, -15, 95, -15, 95, 15, -95, 15)
+color = Color(0.35, 0.40, 0.48, 1)
+[node name="P2" type="StaticBody2D" parent="VerticalPlatforms"]
+position = Vector2(2460, 260)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VerticalPlatforms/P2"]
+shape = SubResource("platform_small")
+[node name="Visual" type="Polygon2D" parent="VerticalPlatforms/P2"]
+polygon = PackedVector2Array(-95, -15, 95, -15, 95, 15, -95, 15)
+color = Color(0.35, 0.40, 0.48, 1)
+[node name="P3" type="StaticBody2D" parent="VerticalPlatforms"]
+position = Vector2(2700, 330)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VerticalPlatforms/P3"]
+shape = SubResource("platform_wide")
+[node name="Visual" type="Polygon2D" parent="VerticalPlatforms/P3"]
+polygon = PackedVector2Array(-165, -15, 165, -15, 165, 15, -165, 15)
+color = Color(0.35, 0.40, 0.48, 1)
+
+[node name="SectionLabels" type="Node2D" parent="."]
+[node name="Start" type="Label" parent="SectionLabels"]
+position = Vector2(150, 90)
+text = "L1_00 START"
+[node name="Mama" type="Label" parent="SectionLabels"]
+position = Vector2(760, 90)
+text = "L1_01 MAMA KUO"
+[node name="Movement" type="Label" parent="SectionLabels"]
+position = Vector2(1500, 90)
+text = "L1_02 MOVEMENT"
+[node name="Fast" type="Label" parent="SectionLabels"]
+position = Vector2(1780, 90)
+text = "L1_03 FAST CAT"
+[node name="Vertical" type="Label" parent="SectionLabels"]
+position = Vector2(2250, 90)
+text = "L1_04 VERTICAL"
+[node name="Tank" type="Label" parent="SectionLabels"]
+position = Vector2(3000, 90)
+text = "L1_05 TANK CAT"
+[node name="Mixed" type="Label" parent="SectionLabels"]
+position = Vector2(3650, 90)
+text = "L1_06 MIXED"
+[node name="Ranged" type="Label" parent="SectionLabels"]
+position = Vector2(4350, 90)
+text = "L1_07 RANGED"
+[node name="MixedRanged" type="Label" parent="SectionLabels"]
+position = Vector2(4750, 90)
+text = "FAST + RANGED"
+[node name="Approach" type="Label" parent="SectionLabels"]
+position = Vector2(5050, 90)
+text = "L1_08 FINAL APPROACH"
+[node name="Jabba" type="Label" parent="SectionLabels"]
+position = Vector2(5650, 90)
+text = "L1_09 JABBA"
+[node name="Complete" type="Label" parent="SectionLabels"]
+position = Vector2(6600, 90)
+text = "L1_10 COMPLETE"
+
+[node name="Players" type="Node2D" parent="."]
+[node name="Projectiles" type="Node2D" parent="."]
+
+[node name="MamaKuo" parent="." instance=ExtResource("4_mama")]
+position = Vector2(930, 390)
+[node name="JabbaTheCat" parent="." instance=ExtResource("9_jabba")]
+position = Vector2(5900, 350)
+
+[node name="Enemies" type="Node2D" parent="."]
+[node name="FastIntro" parent="Enemies" instance=ExtResource("6_fast")]
+position = Vector2(1900, 390)
+[node name="TankIntro" parent="Enemies" instance=ExtResource("7_tank")]
+position = Vector2(3200, 390)
+[node name="MixedFast" parent="Enemies" instance=ExtResource("6_fast")]
+position = Vector2(3850, 390)
+[node name="MixedTank" parent="Enemies" instance=ExtResource("7_tank")]
+position = Vector2(4070, 390)
+[node name="RangedIntro" parent="Enemies" instance=ExtResource("8_ranged")]
+position = Vector2(4550, 390)
+[node name="MixedRangedFast" parent="Enemies" instance=ExtResource("6_fast")]
+position = Vector2(4800, 390)
+[node name="MixedRangedCat" parent="Enemies" instance=ExtResource("8_ranged")]
+position = Vector2(5000, 390)
+
+[node name="Encounters" type="Node" parent="."]
+[node name="Fast" type="Node" parent="Encounters" node_paths=PackedStringArray("enemy_paths")]
+script = ExtResource("11_region")
+encounter_id = &"fast"
+enemy_paths = [NodePath("../../Enemies/FastIntro")]
+[node name="Tank" type="Node" parent="Encounters" node_paths=PackedStringArray("enemy_paths")]
+script = ExtResource("11_region")
+encounter_id = &"tank"
+enemy_paths = [NodePath("../../Enemies/TankIntro")]
+[node name="Mixed" type="Node" parent="Encounters" node_paths=PackedStringArray("enemy_paths")]
+script = ExtResource("11_region")
+encounter_id = &"mixed"
+enemy_paths = [NodePath("../../Enemies/MixedFast"), NodePath("../../Enemies/MixedTank")]
+[node name="Ranged" type="Node" parent="Encounters" node_paths=PackedStringArray("enemy_paths")]
+script = ExtResource("11_region")
+encounter_id = &"ranged"
+enemy_paths = [NodePath("../../Enemies/RangedIntro")]
+[node name="MixedRanged" type="Node" parent="Encounters" node_paths=PackedStringArray("enemy_paths")]
+script = ExtResource("11_region")
+encounter_id = &"mixed_ranged"
+enemy_paths = [NodePath("../../Enemies/MixedRangedFast"), NodePath("../../Enemies/MixedRangedCat")]
+
+[node name="NarrativeSequenceRunner" type="Node" parent="."]
+script = ExtResource("2_runner")
+[node name="Triggers" type="Node2D" parent="."]
+[node name="MamaIntro" type="Area2D" parent="Triggers"]
+position = Vector2(760, 390)
+script = ExtResource("3_trigger")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/MamaIntro"]
+shape = SubResource("trigger")
+[node name="Fast" type="Area2D" parent="Triggers"]
+position = Vector2(1720, 390)
+script = ExtResource("3_trigger")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Fast"]
+shape = SubResource("trigger")
+[node name="Tank" type="Area2D" parent="Triggers"]
+position = Vector2(3000, 390)
+script = ExtResource("3_trigger")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Tank"]
+shape = SubResource("trigger")
+[node name="Mixed" type="Area2D" parent="Triggers"]
+position = Vector2(3650, 390)
+script = ExtResource("3_trigger")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Mixed"]
+shape = SubResource("trigger")
+[node name="Ranged" type="Area2D" parent="Triggers"]
+position = Vector2(4350, 390)
+script = ExtResource("3_trigger")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Ranged"]
+shape = SubResource("trigger")
+[node name="MixedRanged" type="Area2D" parent="Triggers"]
+position = Vector2(4750, 390)
+script = ExtResource("3_trigger")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/MixedRanged"]
+shape = SubResource("trigger")
+[node name="PreJabbaCheckpoint" type="Area2D" parent="Triggers"]
+position = Vector2(5250, 390)
+script = ExtResource("3_trigger")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/PreJabbaCheckpoint"]
+shape = SubResource("trigger")
+[node name="Jabba" type="Area2D" parent="Triggers"]
+position = Vector2(5500, 390)
+script = ExtResource("3_trigger")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Jabba"]
+shape = SubResource("trigger")
+[node name="SliceComplete" type="Area2D" parent="Triggers"]
+position = Vector2(6700, 390)
+script = ExtResource("3_trigger")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/SliceComplete"]
+shape = SubResource("trigger")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="Status" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 900.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 18
+[node name="LevelDebugLabel" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 75.0
+offset_right = 900.0
+offset_bottom = 145.0
+theme_override_font_sizes/font_size = 14
+[node name="EncounterHealthBar" parent="CanvasLayer" instance=ExtResource("10_bar")]
+offset_left = 520.0
+offset_top = 20.0
+offset_right = 840.0
+offset_bottom = 66.0
+[node name="DialogueBox" parent="CanvasLayer" instance=ExtResource("5_dialogue")]

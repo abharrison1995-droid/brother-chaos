@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://prototype/rooms/movement_test_room.gd" id="1_room"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(1500, 48)
+
+[sub_resource type="RectangleShape2D" id="LeftWallShape"]
+size = Vector2(48, 720)
+
+[sub_resource type="RectangleShape2D" id="PlatformShape"]
+size = Vector2(260, 32)
+
+[node name="MovementTestRoom" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Background" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1600, 0, 1600, 900, 0, 900)
+color = Color(0.10, 0.12, 0.16, 1)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(800, 470)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Visual" type="Polygon2D" parent="Floor"]
+polygon = PackedVector2Array(-750, -24, 750, -24, 750, 24, -750, 24)
+color = Color(0.24, 0.28, 0.34, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(24, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("LeftWallShape")
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(720, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("PlatformShape")
+
+[node name="Visual" type="Polygon2D" parent="Platform"]
+polygon = PackedVector2Array(-130, -16, 130, -16, 130, 16, -130, 16)
+color = Color(0.35, 0.40, 0.48, 1)
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 900.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 1)
+theme_override_font_sizes/font_size = 18

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterMovementProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/characters/character_movement_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+walk_speed = 180.0
+sprint_speed = 250.0
+ground_acceleration = 1050.0
+ground_deceleration = 1400.0
+air_acceleration = 500.0
+gravity_scale = 1.18
+jump_velocity = -400.0
+double_jump_velocity = -360.0
+dash_speed = 460.0
+air_dash_speed = 410.0
+dash_duration = 0.19

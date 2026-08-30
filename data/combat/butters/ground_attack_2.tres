@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+attack_id = &"butters_ground_2"
+damage = 21.0
+startup_time = 0.20
+active_time = 0.10
+recovery_time = 0.38
+combo_queue_window = 0.40
+hitbox_size = Vector2(64, 42)
+hitbox_offset = Vector2(46, -4)
+knockback = Vector2(315, -82)
+movement_impulse = Vector2(68, 0)
+hitstop_duration = 0.09
