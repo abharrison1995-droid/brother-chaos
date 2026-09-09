@@ -206,25 +206,25 @@ func _test_sprite_animation_integration() -> void:
 	var void_frames: SpriteFrames = (void_player.get_node("AnimatedSprite2D") as AnimatedSprite2D).sprite_frames
 	_expect(
 		butters_frames.has_animation(&"attack") and butters_frames.get_frame_count(&"attack") == PrototypePlayer.BUTTERS_NORMAL_ATTACK_FRAME_COUNT,
-		"TEST-153 Butters normal attack uses only its five authored row-two frames"
+		"TEST-153 Butters normal attack uses all twelve replacement attack frames"
 	)
 	_expect(
 		butters_frames.has_animation(&"belly_bash") and butters_frames.get_frame_count(&"belly_bash") == PrototypePlayer.BUTTERS_BELLY_BASH_FRAME_COUNT,
-		"TEST-154 Butters Belly Bash contains its seven authored row-three frames"
+		"TEST-154 Butters Belly Bash contains its twelve replacement frames"
 	)
 	_expect(
 		void_frames.has_animation(&"upperclaw") and void_frames.get_frame_count(&"upperclaw") == PrototypePlayer.VOID_UPPERCLAW_FRAME_COUNT,
-		"TEST-155 Void Upperclaw contains all six authored frames"
+		"TEST-155 Void Upperclaw contains all twelve replacement frames"
 	)
 	var belly_bash_final_frame := butters_frames.get_frame_texture(&"belly_bash", PrototypePlayer.BUTTERS_BELLY_BASH_FRAME_COUNT - 1) as AtlasTexture
 	var upperclaw_final_frame := void_frames.get_frame_texture(&"upperclaw", PrototypePlayer.VOID_UPPERCLAW_FRAME_COUNT - 1) as AtlasTexture
 	_expect(
-		belly_bash_final_frame.region.position == Vector2(6.0 * PrototypePlayer.SPRITE_CELL_SIZE, 3.0 * PrototypePlayer.SPRITE_CELL_SIZE),
-		"TEST-156 Belly Bash final frame maps to the final row-three cell"
+		belly_bash_final_frame.region.position == Vector2(11.0 * PrototypePlayer.SPRITE_CELL_SIZE, 1.0 * PrototypePlayer.SPRITE_CELL_SIZE),
+		"TEST-156 Belly Bash final frame maps to the final replacement clip cell"
 	)
 	_expect(
-		upperclaw_final_frame.region.position == Vector2(5.0 * PrototypePlayer.SPRITE_CELL_SIZE, 3.0 * PrototypePlayer.SPRITE_CELL_SIZE),
-		"TEST-157 Upperclaw final frame maps to the final row-three cell"
+		upperclaw_final_frame.region.position == Vector2(11.0 * PrototypePlayer.SPRITE_CELL_SIZE, 1.0 * PrototypePlayer.SPRITE_CELL_SIZE),
+		"TEST-157 Upperclaw final frame maps to the final replacement clip cell"
 	)
 	butters_player._replicate_combat_state(&"butters_ground_1", AttackPhase.Value.STARTUP, 1.0)
 	butters_player._update_animation()
@@ -1512,7 +1512,7 @@ func _test_jabba_hud() -> void:
 ## Jabba sprite integration closure (Phase 13 addendum): proves the real
 ## sprite set resolves and drives presentation only, never gameplay. See
 ## docs/handoffs/PHASE_13_HANDOFF.md "Sprite Integration" for the asset,
-## row layout, and the documented Swat/Reposition -> "walk" fallback.
+## row layout, and dedicated Swat and ordinary Reposition presentation.
 func _test_jabba_sprite_presentation() -> void:
 	var fixture: JabbaEnemyFixture = JABBA_ENEMY_FIXTURE.new()
 	root.add_child(fixture)
@@ -1545,7 +1545,7 @@ func _test_jabba_sprite_presentation() -> void:
 	# fallback is the waddle-walk cycle, not an invented/borrowed animation.
 	jabba.combat.request_specific(jabba.profile.swat_attack, true)
 	jabba._update_presentation()
-	_expect(jabba._sprite.animation == &"walk", "TEST-697 Heavy Swat (no dedicated art) falls back to walk rather than inventing frames")
+	_expect(jabba._sprite.animation == &"swat", "TEST-697 Heavy Swat uses its dedicated replacement animation")
 	jabba.combat.cancel_authoritative()
 
 	jabba.state = EnemyState.Value.IDLE
@@ -1641,3 +1641,5 @@ func _expect(condition: bool, name: String) -> void:
 	else:
 		_failed += 1
 		push_error("[FAIL] %s" % name)
+
+

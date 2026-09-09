@@ -1,0 +1,12 @@
+Use case: identity-preserve. Asset type: animation cutout rig source, NOT sequential animation frames. The reference contains two approved cats. Work ONLY on VOID, the black cat on the RIGHT; omit Butters.
+Preserve this exact black cat's large bright yellow eyes with dark vertical pupils, small pink nose, pink ear interiors, near-black charcoal coat with subtle cool violet shading, sleek quadrupedal proportions, huge fluffy tail, dark pixel outline and crisp shaded pixel-art style. No white markings, no redesign, no accessories.
+Create ONE 3-column by 2-row modular character-parts sheet. Six equal cells, ample gaps, no text or grid lines. All parts face right with face slightly toward viewer as in reference.
+TOP LEFT: complete isolated HEAD including both ears, eyes, muzzle, chin, no torso.
+TOP MIDDLE: isolated horizontal TORSO with charcoal flank, NO head, NO tail and NO legs; clean rounded hidden joint areas for overlap.
+TOP RIGHT: complete huge bushy TAIL pointing left, root at right, same shape as approved Void.
+BOTTOM LEFT: one complete FRONT LEG, upper joint at top to black paw at bottom, neutral vertical pose.
+BOTTOM MIDDLE: one complete HIND LEG, thigh and hock to black paw, neutral vertical pose.
+BOTTOM RIGHT: exact same HEAD as top left but yellow eyes CLOSED in a gentle blink; preserve silhouette.
+All parts must be fully contained inside their own cells, no overlap. These will be assembled by a deterministic rig, so do not draw any assembled cat. Keep front/hind legs long enough for top ends to overlap torso.
+Background: perfectly uniform pure magenta #FF00FF everywhere outside parts, NO checkerboard, NO shadows, NO gradients or floor. Magenta is a technical chroma-key matte and must never occur inside the black cat parts (nose and ears should be muted pink, not magenta).
+Render as crisp enlarged pixel art with a restrained consistent palette matching the approved reference, no smooth painting.

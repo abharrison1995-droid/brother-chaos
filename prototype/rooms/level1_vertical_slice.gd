@@ -75,6 +75,10 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_level_player_spawned(player: PrototypePlayer) -> void:
+	var camera := player.get_node("LocalCamera") as Camera2D
+	camera.limit_left = 0
+	camera.limit_right = 7000
+	camera.offset = Vector2(0, -100)
 	var combat := player.get_node("CombatComponent") as CombatComponent
 	combat.authoritative_hit_detected.connect(_on_player_authoritative_hit)
 
@@ -184,7 +188,12 @@ func _on_slice_complete_trigger(_player: PrototypePlayer) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _replicate_slice_complete() -> void:
+	if slice_complete:
+		return
 	slice_complete = true
+	for player: Node in get_node("Players").get_children():
+		if player is PrototypePlayer:
+			player.play_victory_presentation()
 	print("[LEVEL1] LEVEL 1 PROTOTYPE COMPLETE")
 
 

@@ -1,0 +1,41 @@
+{
+  "mama_kuo": {
+    "name": "Mama Kuo",
+    "clips": [
+      "idle",
+      "float",
+      "talk",
+      "gesture",
+      "telepathy",
+      "blessing",
+      "appear",
+      "disappear",
+      "hurt",
+      "concern"
+    ],
+    "fps": [
+      8,
+      12,
+      12,
+      12,
+      12,
+      12,
+      14,
+      14,
+      16,
+      10
+    ],
+    "loops": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  }
+}

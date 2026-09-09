@@ -1,5 +1,11 @@
 # BROTHER CHAOS Documentation
 
+## Completion planning
+
+The [Level 1 town plan](design/LEVEL_1_TOWN_PLAN.md) describes the implemented first playable town-to-RSPCA route. See the [implementation handoff](handoffs/LEVEL_1_TOWN_HANDOFF.md) for launch instructions and verification.
+
+See the [completion roadmap](design/COMPLETION_PLAN.md) for the September 2026 repository assessment, prioritized mechanical and visual milestones, owner/implementation responsibilities, and acceptance criteria. It is a proposal, not a change to locked design decisions.
+
 This directory integrates the supplied pre-planning pack without changing its design substance. It is documentation only; it does not authorize gameplay work beyond a separately assigned implementation phase.
 
 ## Reading order

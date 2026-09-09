@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1")
+approved_sprite_id = &"jabba"
 max_health = 900
 movement_speed = 60.0
 acceleration = 420.0
@@ -28,7 +29,7 @@ attack_cooldown = 0.6
 reposition_duration = 0.5
 reposition_speed = 70.0
 charge_speed = 320.0
-sprite_sheet_path = "res://assets/sprites/enemies/jabba_master_spritesheet_128x128.png"
+sprite_sheet_path = "res://assets/sprite-cleanup/enemies-v2/jabba-animations.png"
 sprite_idle_row = 0
 sprite_idle_frames = 8
 sprite_walk_row = 1
@@ -41,3 +42,6 @@ sprite_slam_row = 2
 sprite_slam_frames = 7
 sprite_charge_row = 3
 sprite_charge_frames = 6
+
+
+

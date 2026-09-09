@@ -14,6 +14,9 @@ signal player_registered(peer_id: int, character_id: StringName)
 signal session_stopped
 
 var player_registry: Dictionary[int, StringName] = {}
+## Peers that have instantiated this device's player, acknowledged via the
+## always-present session node before unreliable movement is sent to them.
+var movement_ready_peers: Dictionary[int, bool] = {}
 var _peer: ENetMultiplayerPeer
 var _is_host: bool = false
 
@@ -57,6 +60,7 @@ func shutdown() -> void:
 		_peer.close()
 	_peer = null
 	player_registry.clear()
+	movement_ready_peers.clear()
 	_is_host = false
 	if multiplayer.multiplayer_peer != null:
 		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
@@ -117,6 +121,7 @@ func _on_peer_connected(peer_id: int) -> void:
 
 
 func _on_peer_disconnected(peer_id: int) -> void:
+	movement_ready_peers.erase(peer_id)
 	_log("Peer disconnected: %d" % peer_id)
 	player_registry.erase(peer_id)
 	peer_disconnected.emit(peer_id)
@@ -174,3 +179,16 @@ func _register_player_local(peer_id: int, character_id: StringName) -> void:
 
 func _log(message: String) -> void:
 	print("[NET] %s" % message)
+
+
+func acknowledge_player_spawn(owner_peer_id: int) -> void:
+	if owner_peer_id != multiplayer.get_unique_id():
+		_acknowledge_movement_receiver.rpc_id(owner_peer_id)
+
+
+@rpc("any_peer", "reliable")
+func _acknowledge_movement_receiver() -> void:
+	var sender: int = multiplayer.get_remote_sender_id()
+	if sender > 0 and player_registry.has(sender):
+		movement_ready_peers[sender] = true
+		_log("Movement receiver ready: peer=%d" % sender)

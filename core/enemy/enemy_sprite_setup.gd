@@ -9,6 +9,8 @@ const CELL_SIZE: int = 128
 
 
 static func build(profile: EnemyProfile) -> SpriteFrames:
+	if profile != null and not profile.approved_sprite_id.is_empty():
+		return ApprovedSpriteLibrary.frames(profile.approved_sprite_id)
 	var sf := SpriteFrames.new()
 	if profile == null or profile.sprite_sheet_path.is_empty():
 		return sf

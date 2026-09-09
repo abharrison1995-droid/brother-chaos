@@ -99,6 +99,10 @@ There are currently no branching dialogue choices planned.
 
 ## Tutorial
 
+### Level 1 direction (owner confirmed 5 September 2026)
+
+Level 1 begins in a small town. The brothers make their way through possessed cats, controlled by the evil Cat Catcher (a play on the rat catcher), and enter the RSPCA facility toward the end. The owner retains dialogue and final specific level design. See [the editable Level 1 plan](LEVEL_1_TOWN_PLAN.md) for the first implementation; provisional encounter placement is not additional story canon.
+
 The opening must teach the game through integrated level design and concise prompts rather than relying on walls of text.
 
 ## Signature revive mechanic

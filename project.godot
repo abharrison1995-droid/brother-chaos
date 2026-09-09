@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="BROTHER CHAOS"
-run/main_scene="res://prototype/rooms/combat_test_room.tscn"
+run/main_scene="res://prototype/rooms/town_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -20,6 +20,8 @@ NetworkSession="*res://core/network/network_session.gd"
 
 [display]
 
+window/size/viewport_width=1152
+window/size/viewport_height=648
 window/size/window_width_override=1152
 window/size/window_height_override=648
 window/stretch/mode="canvas_items"

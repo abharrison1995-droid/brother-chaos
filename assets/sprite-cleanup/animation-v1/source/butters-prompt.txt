@@ -1,0 +1,11 @@
+Use case: identity-preserve. Asset type: animation cutout rig source, NOT sequential animation frames. The reference contains two approved cats. Work ONLY on BUTTERS, the orange cat on the LEFT; omit Void.
+Preserve this exact orange tabby character's face, green eyes, cream muzzle and chest bib, cream toes, stripe pattern, stocky quadrupedal proportions, huge fluffy orange tail, black/dark brown pixel outline and crisp shaded pixel-art style. No redesign, no additional accessories.
+Create ONE 3-column by 2-row modular character-parts sheet. Six equal cells, ample gap between parts, no text or grid lines. All parts face right as in reference.
+TOP LEFT: complete isolated HEAD including both ears, eyes, whiskers, muzzle, chin, no torso.
+TOP MIDDLE: isolated horizontal TORSO with orange striped flank and cream chest bib at right, NO head, NO tail and NO legs; clean rounded hidden joint areas for overlap.
+TOP RIGHT: complete bushy TAIL pointing left, root at right, matching approved huge fluffy tail.
+BOTTOM LEFT: one complete FRONT LEG, upper joint at top to white-toed paw at bottom, neutral vertical pose.
+BOTTOM MIDDLE: one complete HIND LEG, orange thigh and hock to white-toed paw, neutral vertical pose.
+BOTTOM RIGHT: same HEAD as top left but eyes CLOSED in a gentle blink; preserve silhouette and all markings exactly.
+All parts must be fully contained inside their own cells, no overlap. These will be assembled by a deterministic rig, so do not draw any complete assembled cat. Keep front/hind leg limbs long enough for their top ends to overlap the torso.
+Background: perfectly uniform pure magenta #FF00FF everywhere outside the parts, NO checkerboard, NO shadows, NO gradients, NO floor. Magenta is a technical chroma-key matte and must never occur within the orange cat parts. Render as crisp enlarged pixel art with a restrained consistent palette, not smooth painting.

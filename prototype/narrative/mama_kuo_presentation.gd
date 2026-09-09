@@ -5,10 +5,6 @@ extends Node2D
 ## depends on this node's sprite frames or animation state (Phase 12 brief
 ## items 9/23) — NarrativeSequenceRunner does not even reference this class;
 ## the room translates CharacterPresentationBeat data into calls here.
-const SPRITE_SHEET_PATH: String = "res://assets/sprites/mama_kuo_master_spritesheet_128x128.png"
-const SPRITE_CELL_SIZE: int = 128
-const IDLE_FRAME_COUNT: int = 8
-const IDLE_FPS: float = 6.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _telepathic_indicator: Label = $TelepathicIndicator
@@ -23,20 +19,7 @@ func _ready() -> void:
 func _setup_sprite() -> void:
 	if _sprite == null:
 		return
-	var texture: Texture2D = load(SPRITE_SHEET_PATH) as Texture2D
-	if texture == null:
-		return
-	var frames := SpriteFrames.new()
-	if not frames.has_animation("idle"):
-		frames.add_animation("idle")
-	frames.set_animation_speed("idle", IDLE_FPS)
-	frames.set_animation_loop("idle", true)
-	for column in range(IDLE_FRAME_COUNT):
-		var atlas := AtlasTexture.new()
-		atlas.atlas = texture
-		atlas.region = Rect2(column * SPRITE_CELL_SIZE, 0, SPRITE_CELL_SIZE, SPRITE_CELL_SIZE)
-		frames.add_frame("idle", atlas)
-	_sprite.sprite_frames = frames
+	_sprite.sprite_frames = ApprovedSpriteLibrary.frames(&"mama_kuo")
 	_sprite.play("idle")
 
 
@@ -62,3 +45,10 @@ func set_telepathic_style(enabled: bool) -> void:
 		_telepathic_indicator.visible = enabled
 	if _sprite != null:
 		_sprite.modulate = Color(0.75, 0.65, 1.0, 1.0) if enabled else Color.WHITE
+		_sprite.play(&"telepathy" if enabled else &"idle")
+
+
+func play_presentation(animation: StringName) -> void:
+	if _sprite != null and _sprite.sprite_frames.has_animation(animation):
+		_sprite.play(animation)
+

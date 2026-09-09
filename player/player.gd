@@ -6,9 +6,9 @@ const REMOTE_INTERPOLATION_SPEED: float = 14.0
 const NETWORK_SPAWN_SYNC_DELAY: float = 0.75
 const COMBAT_DEBUG_SETTING: StringName = &"brother_chaos/combat_debug_enabled"
 const SPRITE_CELL_SIZE: int = 128
-const BUTTERS_NORMAL_ATTACK_FRAME_COUNT: int = 5
-const BUTTERS_BELLY_BASH_FRAME_COUNT: int = 7
-const VOID_UPPERCLAW_FRAME_COUNT: int = 6
+const BUTTERS_NORMAL_ATTACK_FRAME_COUNT: int = 12
+const BUTTERS_BELLY_BASH_FRAME_COUNT: int = 12
+const VOID_UPPERCLAW_FRAME_COUNT: int = 12
 const REVIVE_INPUT_TIMEOUT: float = 0.20
 
 @export var movement_profile: CharacterMovementProfile
@@ -26,6 +26,9 @@ var _network_sync_age: float = 0.0
 var _replicated_attack: AttackData
 var _replicated_phase: AttackPhase.Value = AttackPhase.Value.READY
 var _presented_attack_id: StringName = StringName()
+var _presented_movement_state: int = MovementState.Value.GROUNDED
+var _hurt_visual_until: int = 0
+var _victory_visual_until: int = 0
 var _external_knockback_remaining: float = 0.0
 var _revive_input_held: bool = false
 var _revive_input_age: float = 0.0
@@ -94,47 +97,10 @@ func _setup_sprite() -> void:
 	if _sprite == null:
 		return
 	var char_key = "butters" if character_id == NetworkConstants.HOST_CHARACTER or character_id == &"butters" else "void"
-	var path = "res://assets/sprites/%s_master_spritesheet_128x128.png" % char_key
-	var tex = load(path) as Texture2D
-	if tex == null:
-		return
 	var sf := SpriteFrames.new()
-	_add_anim(sf, tex, "idle", 0, 8, 8.0, true)
-	_add_anim(sf, tex, "run", 1, 8, 14.0, true)
-	_add_anim(sf, tex, "attack", 2, BUTTERS_NORMAL_ATTACK_FRAME_COUNT, 14.0, false)
-	if char_key == "void":
-		_add_anim(sf, tex, "upperclaw", 3, VOID_UPPERCLAW_FRAME_COUNT, 12.0, false)
-	else:
-		_add_anim(sf, tex, "belly_bash", 3, BUTTERS_BELLY_BASH_FRAME_COUNT, 12.0, false)
-	_add_anim_slice(sf, tex, "jump", 4, 0, 2, 8.0, false)
-	_add_anim_slice(sf, tex, "fall", 4, 2, 2, 8.0, false)
-	_add_anim(sf, tex, "dash", 5, 4, 14.0, false)
-	_add_anim(sf, tex, "hurt", 6, 4, 10.0, false)
-	_add_anim(sf, tex, "downed", 7, 4, 6.0, true)
-	_add_anim(sf, tex, "lick_revive", 8, 6, 10.0, true)
-	_add_anim(sf, tex, "victory", 9, 4, 8.0, true)
+	ApprovedSpriteLibrary.apply_player(sf, char_key)
 	_sprite.sprite_frames = sf
 	_sprite.play("idle")
-
-func _add_anim(sf: SpriteFrames, base_tex: Texture2D, anim_name: String, row: int, frame_count: int, fps: float, loop: bool) -> void:
-	if not sf.has_animation(anim_name): sf.add_animation(anim_name)
-	sf.set_animation_speed(anim_name, fps)
-	sf.set_animation_loop(anim_name, loop)
-	for col in range(frame_count):
-		var atlas_tex := AtlasTexture.new()
-		atlas_tex.atlas = base_tex
-		atlas_tex.region = Rect2(col * SPRITE_CELL_SIZE, row * SPRITE_CELL_SIZE, SPRITE_CELL_SIZE, SPRITE_CELL_SIZE)
-		sf.add_frame(anim_name, atlas_tex)
-
-func _add_anim_slice(sf: SpriteFrames, base_tex: Texture2D, anim_name: String, row: int, start_col: int, count: int, fps: float, loop: bool) -> void:
-	if not sf.has_animation(anim_name): sf.add_animation(anim_name)
-	sf.set_animation_speed(anim_name, fps)
-	sf.set_animation_loop(anim_name, loop)
-	for col in range(start_col, start_col + count):
-		var atlas_tex := AtlasTexture.new()
-		atlas_tex.atlas = base_tex
-		atlas_tex.region = Rect2(col * SPRITE_CELL_SIZE, row * SPRITE_CELL_SIZE, SPRITE_CELL_SIZE, SPRITE_CELL_SIZE)
-		sf.add_frame(anim_name, atlas_tex)
 
 func _physics_process(delta: float) -> void:
 	if is_multiplayer_authority():
@@ -149,17 +115,31 @@ func _physics_process(delta: float) -> void:
 	if is_multiplayer_authority():
 		_network_sync_age += delta
 		if _network_sync_age >= NETWORK_SPAWN_SYNC_DELAY:
-			_send_state.rpc(global_position, velocity, _controller.state)
+			var session := get_node("/root/NetworkSession") as LocalNetworkSession
+			for receiver: int in session.movement_ready_peers:
+				_send_state.rpc_id(receiver, global_position, velocity, _controller.state)
 	else:
 		_simulate_remote_movement(delta)
 		
 	_update_animation()
+	ApprovedSpriteLibrary.align_feet(_sprite, 24.0, -30.0)
 
 func _update_animation() -> void:
 	if _sprite == null or _sprite.sprite_frames == null:
 		return
+	if is_downed():
+		_presented_attack_id = StringName()
+		if _sprite.animation != &"downed": _sprite.play(&"downed")
+		return
+	if revive != null and revive.is_channeling:
+		_presented_attack_id = StringName()
+		if _sprite.animation != &"lick_revive": _sprite.play(&"lick_revive")
+		return
 	var facing: float = _controller.facing_direction() if _controller != null else (1.0 if velocity.x >= 0 else -1.0)
 	_sprite.flip_h = (facing < 0.0)
+	if Time.get_ticks_msec() < _hurt_visual_until:
+		if _sprite.animation != &"hurt": _sprite.play(&"hurt")
+		return
 
 	# 1. Combat attack animations take priority
 	if _combat != null and _combat.replicated_phase != AttackPhase.Value.READY:
@@ -171,8 +151,13 @@ func _update_animation() -> void:
 		return
 
 	# 2. Movement state animation
+	if Time.get_ticks_msec() < _victory_visual_until and abs(velocity.x) <= 10.0:
+		if _sprite.animation != &"victory": _sprite.play(&"victory")
+		return
 	_presented_attack_id = StringName()
 	var state = _controller.state if is_multiplayer_authority() and _controller != null else _remote_state
+	var landed: bool = _presented_movement_state == MovementState.Value.AIRBORNE and state == MovementState.Value.GROUNDED
+	_presented_movement_state = state
 	match state:
 		MovementState.Value.DASHING:
 			if _sprite.animation != "dash": _sprite.play("dash")
@@ -182,6 +167,12 @@ func _update_animation() -> void:
 			else:
 				if _sprite.animation != "fall": _sprite.play("fall")
 		MovementState.Value.GROUNDED:
+			if abs(velocity.x) <= 10.0:
+				if landed:
+					_sprite.play(&"landing")
+					return
+				if _sprite.animation == &"landing" and _sprite.is_playing():
+					return
 			if abs(velocity.x) > 10.0:
 				if _sprite.animation != "run": _sprite.play("run")
 			else:
@@ -192,6 +183,9 @@ func _play_attack_animation(attack_animation: StringName) -> void:
 	_sprite.stop()
 	_sprite.frame = 0
 	_sprite.play(attack_animation)
+
+func play_victory_presentation() -> void:
+	_victory_visual_until = Time.get_ticks_msec()+2400
 
 func _simulate_local_movement(delta: float) -> void:
 	if _controller == null:
@@ -499,6 +493,7 @@ func _replicate_survival_state(new_health: int, new_life_state: PlayerLifeState.
 	health.apply_replicated_state(new_health, new_life_state)
 	velocity = knockback_velocity
 	_external_knockback_remaining = lock_duration
+	_hurt_visual_until = Time.get_ticks_msec()+int(lock_duration*1000.0) if lock_duration > 0.0 else 0
 	global_position = new_position
 	_remote_position = new_position
 	_update_presentation()
@@ -538,3 +533,4 @@ func _update_presentation() -> void:
 		_body_visual.color = Color("e6a34a") if character_id == NetworkConstants.HOST_CHARACTER else Color("7e6ae6")
 	if _sprite:
 		_sprite.modulate = Color(0.55, 0.55, 0.55, 1.0) if is_downed() else Color.WHITE
+

@@ -35,6 +35,7 @@ extends Resource
 ## an artist can retune it without touching gameplay code; it never influences
 ## timing, damage, or collision.
 @export_group("Presentation")
+@export var approved_sprite_id: StringName = &""
 @export var sprite_sheet_path: String = ""
 @export var sprite_idle_row: int = 0
 @export var sprite_idle_frames: int = 8

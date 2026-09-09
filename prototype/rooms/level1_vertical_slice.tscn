@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://prototype/rooms/level1_vertical_slice.gd" id="1_room"]
 [ext_resource type="Script" path="res://core/narrative/narrative_sequence_runner.gd" id="2_runner"]
@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" path="res://prototype/enemies/jabba_the_cat.tscn" id="9_jabba"]
 [ext_resource type="PackedScene" path="res://core/encounter/encounter_health_bar.tscn" id="10_bar"]
 [ext_resource type="Script" path="res://core/encounter/encounter_region.gd" id="11_region"]
+[ext_resource type="Script" path="res://prototype/rooms/town_scenery.gd" id="12_scenery"]
+[ext_resource type="Script" path="res://prototype/rooms/town_gate.gd" id="13_gate"]
+[ext_resource type="Script" path="res://prototype/rooms/town_level_presentation.gd" id="14_presentation"]
 
 [sub_resource type="RectangleShape2D" id="floor"]
 size = Vector2(7000, 48)
@@ -19,7 +22,7 @@ size = Vector2(330, 30)
 [sub_resource type="RectangleShape2D" id="platform_small"]
 size = Vector2(190, 30)
 [sub_resource type="RectangleShape2D" id="trigger"]
-size = Vector2(110, 190)
+size = Vector2(110, 1800)
 [sub_resource type="RectangleShape2D" id="wall"]
 size = Vector2(40, 780)
 
@@ -30,11 +33,18 @@ script = ExtResource("1_room")
 polygon = PackedVector2Array(0, 0, 7000, 0, 7000, 900, 0, 900)
 color = Color(0.09, 0.11, 0.15, 1)
 
+[node name="TownScenery" type="Node2D" parent="."]
+script = ExtResource("12_scenery")
+
+[node name="TownPresentation" type="Node" parent="."]
+script = ExtResource("14_presentation")
+
 [node name="Floor" type="StaticBody2D" parent="."]
 position = Vector2(3500, 470)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
 shape = SubResource("floor")
 [node name="Visual" type="Polygon2D" parent="Floor"]
+visible = false
 polygon = PackedVector2Array(-3500, -24, 3500, -24, 3500, 24, -3500, 24)
 color = Color(0.24, 0.28, 0.34, 1)
 
@@ -100,6 +110,40 @@ position = Vector2(6600, 90)
 text = "L1_10 COMPLETE"
 
 [node name="Players" type="Node2D" parent="."]
+[node name="TownGates" type="Node2D" parent="."]
+[node name="FastGate" type="StaticBody2D" parent="TownGates"]
+position = Vector2(2110, 446)
+script = ExtResource("13_gate")
+encounter_path = NodePath("../../Encounters/Fast")
+[node name="TankGate" type="StaticBody2D" parent="TownGates"]
+position = Vector2(3500, 446)
+script = ExtResource("13_gate")
+encounter_path = NodePath("../../Encounters/Tank")
+[node name="MixedGate" type="StaticBody2D" parent="TownGates"]
+position = Vector2(4260, 446)
+script = ExtResource("13_gate")
+encounter_path = NodePath("../../Encounters/Mixed")
+[node name="RangedGate" type="StaticBody2D" parent="TownGates"]
+position = Vector2(4700, 446)
+script = ExtResource("13_gate")
+encounter_path = NodePath("../../Encounters/Ranged")
+[node name="FacilityGate" type="StaticBody2D" parent="TownGates"]
+position = Vector2(5160, 446)
+script = ExtResource("13_gate")
+encounter_path = NodePath("../../Encounters/MixedRanged")
+[node name="HoldingWingGate" type="StaticBody2D" parent="TownGates"]
+position = Vector2(6510, 446)
+script = ExtResource("13_gate")
+boss_path = NodePath("../../JabbaTheCat")
+
+[node name="BoundaryLeft" type="StaticBody2D" parent="."]
+position = Vector2(0, 80)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoundaryLeft"]
+shape = SubResource("wall")
+[node name="BoundaryRight" type="StaticBody2D" parent="."]
+position = Vector2(6980, 80)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoundaryRight"]
+shape = SubResource("wall")
 [node name="Projectiles" type="Node2D" parent="."]
 
 [node name="MamaKuo" parent="." instance=ExtResource("4_mama")]

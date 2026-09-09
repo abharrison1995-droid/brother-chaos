@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1")
+approved_sprite_id = &"scrapper_noir"
 max_health = 65
 movement_speed = 210.0
 acceleration = 1400.0
@@ -16,7 +17,7 @@ maximum_launches_before_resistance = 5
 respawn_delay = 2.0
 melee_attack = ExtResource("2")
 knockback_resistance = 1.0
-sprite_sheet_path = "res://assets/sprites/enemies/scrapper_noir_master_spritesheet_128x128.png"
+sprite_sheet_path = "res://assets/sprite-cleanup/enemies-v2/scrapper_noir-animations.png"
 sprite_idle_row = 0
 sprite_idle_frames = 8
 sprite_walk_row = 1
@@ -27,3 +28,6 @@ sprite_hurt_row = 3
 sprite_hurt_frames = 4
 sprite_dead_row = 4
 sprite_dead_frames = 6
+
+
+

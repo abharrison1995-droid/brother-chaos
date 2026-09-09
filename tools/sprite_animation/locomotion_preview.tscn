@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/sprite-cleanup/animation-v1/butters-locomotion.tres" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprite-cleanup/animation-v1/void-locomotion.tres" id="2"]
+[ext_resource type="Script" path="res://tools/sprite_animation/locomotion_preview.gd" id="3"]
+
+[node name="LocomotionPreview" type="Node2D"]
+script = ExtResource("3")
+
+[node name="Backdrop" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
+color = Color(0.08, 0.13, 0.2, 1)
+
+[node name="Butters" type="AnimatedSprite2D" parent="."]
+position = Vector2(330, 350)
+scale = Vector2(4, 4)
+texture_filter = 1
+sprite_frames = ExtResource("1")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Void" type="AnimatedSprite2D" parent="."]
+position = Vector2(830, 350)
+scale = Vector2(4, 4)
+texture_filter = 1
+sprite_frames = ExtResource("2")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Title" type="Label" parent="."]
+position = Vector2(38, 28)
+text = "BROTHER CHAOS • Locomotion studies v1"
+theme_override_font_sizes/font_size = 28
+
+[node name="Help" type="Label" parent="."]
+position = Vector2(38, 80)
+text = "Space: idle / run     Enter: pause / play\nOriginal gameplay sprites are unchanged."
+
+[node name="ButtersName" type="Label" parent="."]
+position = Vector2(260, 550)
+text = "BUTTERS • run 14 FPS"
+
+[node name="VoidName" type="Label" parent="."]
+position = Vector2(760, 550)
+text = "VOID • run 18 FPS"

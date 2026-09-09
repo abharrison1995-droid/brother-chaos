@@ -298,25 +298,11 @@ func _replicate_state(new_position: Vector2, new_velocity: Vector2, new_state: E
 	print("[JABBA] State replicated: hp=%d state=%s target=%d encounter_active=%s" % [health.current_health, EnemyState.Value.keys()[state], brain.target_peer_id, encounter_active])
 
 
-## Builds Jabba's real sprite presentation (Section 20/Sprite Integration
-## Closure) from the supplied master spritesheet if the profile declares one.
-## If sprite_sheet_path is empty or the texture fails to load, _sprite is
-## left with no frames and _update_presentation's fallback keeps BodyVisual
-## (the original placeholder polygon) visible instead — the same graceful
-## degrade BasicMeleeEnemy already uses. Gameplay never reads this node.
+## Uses the canonical complete sprite library; gameplay never reads these frames.
 func _setup_sprite() -> void:
-	if _sprite == null or profile == null or profile.sprite_sheet_path.is_empty():
+	if _sprite == null or profile == null or profile.approved_sprite_id.is_empty():
 		return
-	var texture: Texture2D = load(profile.sprite_sheet_path) as Texture2D
-	if texture == null:
-		return
-	var sf := SpriteFrames.new()
-	_add_sprite_anim(sf, texture, &"idle", profile.sprite_idle_row, profile.sprite_idle_frames, 8.0, true)
-	_add_sprite_anim(sf, texture, &"walk", profile.sprite_walk_row, profile.sprite_walk_frames, 8.0, true)
-	_add_sprite_anim(sf, texture, &"slam", profile.sprite_slam_row, profile.sprite_slam_frames, 10.0, false)
-	_add_sprite_anim(sf, texture, &"charge", profile.sprite_charge_row, profile.sprite_charge_frames, 12.0, true)
-	_add_sprite_anim(sf, texture, &"hurt", profile.sprite_hurt_row, profile.sprite_hurt_frames, 10.0, false)
-	_add_sprite_anim(sf, texture, &"dead", profile.sprite_dead_row, profile.sprite_dead_frames, 8.0, false)
+	var sf: SpriteFrames = ApprovedSpriteLibrary.frames(profile.approved_sprite_id)
 	if sf.get_animation_names().is_empty():
 		return
 	_sprite.sprite_frames = sf
@@ -324,27 +310,7 @@ func _setup_sprite() -> void:
 	body_visual.visible = false
 
 
-func _add_sprite_anim(sf: SpriteFrames, texture: Texture2D, anim_name: StringName, row: int, frame_count: int, fps: float, loop: bool) -> void:
-	if row < 0 or frame_count <= 0:
-		return
-	if not sf.has_animation(anim_name):
-		sf.add_animation(anim_name)
-	sf.set_animation_speed(anim_name, fps)
-	sf.set_animation_loop(anim_name, loop)
-	for col: int in range(frame_count):
-		var atlas := AtlasTexture.new()
-		atlas.atlas = texture
-		atlas.region = Rect2(col * SPRITE_CELL_SIZE, row * SPRITE_CELL_SIZE, SPRITE_CELL_SIZE, SPRITE_CELL_SIZE)
-		sf.add_frame(anim_name, atlas)
-
-
-## Semantic state -> animation name. Reads only already-replicated fields
-## (state/phase/attack id) and never Jabba's own frame/animation state, so
-## presentation can never feed back into gameplay (Section 3/9 of the sprite
-## closure brief). The supplied sprite set has no dedicated Heavy Swat
-## animation, so Swat (and the non-damaging Reposition/Turn, which never
-## touches CombatComponent and so never sets an attack id) both fall back to
-## "walk" rather than inventing unknown frames — documented in the handoff.
+## Semantic animation selection is presentation only.
 func _animation_for_presentation(phase: AttackPhase.Value, attack_id: StringName) -> StringName:
 	if state == EnemyState.Value.DEAD:
 		return &"dead"
@@ -356,6 +322,8 @@ func _animation_for_presentation(phase: AttackPhase.Value, attack_id: StringName
 				return &"slam"
 			&"jabba_body_roll_charge":
 				return &"charge"
+			&"jabba_heavy_swat":
+				return &"swat"
 		return &"walk"
 	if state == EnemyState.Value.ATTACK or state == EnemyState.Value.CHASE:
 		return &"walk"
@@ -380,4 +348,7 @@ func _update_presentation() -> void:
 		var desired_anim: StringName = _animation_for_presentation(phase, attack_id)
 		if _sprite.sprite_frames.has_animation(desired_anim) and _sprite.animation != desired_anim:
 			_sprite.play(desired_anim)
+		ApprovedSpriteLibrary.align_feet(_sprite, 48.0, -46.0)
 	label.text = "JABBA %s | HP %d/%d | phase %s | attack %s | encounter=%s | host=%s" % [EnemyState.Value.keys()[state], health.current_health, health.max_health(), AttackPhase.Value.keys()[phase], replicated_attack_id, encounter_active, multiplayer.is_server()]
+
+

@@ -1,0 +1,11 @@
+const fs = require('node:fs');
+const source = 'assets/sprite-cleanup/characters-v2/';
+const target = 'assets/sprite-cleanup/action-completion-v1/';
+const data = JSON.parse(fs.readFileSync(target+'clips.json','utf8'));
+Object.assign(data.butters,{name:'Butters'});Object.assign(data.void,{name:'Void'});
+let html=fs.readFileSync(source+'preview.html','utf8');
+html=html.replace('Mama Kuo & the Cat Catcher · v2','Action replacements').replace('character animation v2','Complete action replacement set').replace('The guide and the Cat Catcher','Every action, current artwork').replace(/<p>Mama Kuo[\s\S]*?<\/p>/,'<p>New hero combat and recovery actions, Jabba’s swat and roll, and Biscuit’s spectral spit. 15 clips · 180 frames · now used in game.</p>').replace(/<div class="tabs">[\s\S]*?<\/div>/,'<div class="tabs">'+Object.entries(data).map(([id,d])=>'<button id="'+id+'" aria-pressed="false">'+d.name+'</button>').join('')+'</div>').replace(/These are separate presentation assets.[\s\S]*?<a href="README.md">/,'All these clips are wired into the current game. Original artwork is preserved as an archive and is no longer used by these actors. <a href="README.md">');
+let js=fs.readFileSync(source+'preview.js','utf8');
+js=js.replace(/const definitions=.*;/,'const definitions='+JSON.stringify(data)+';').replace("let actor='mama_kuo'","let actor='butters'");
+js=js.replace('const $=id=>',"Object.assign(descriptions,{attack:'Anticipation, claw swipe and recovery.',belly_bash:'Butters braces and drives his belly forward.',upperclaw:'Void rises with an upward claw strike.',downed:'Low resting pose with eyes closed and gentle breathing.',lick_revive:'Head lowered with a visible licking loop.',victory:'Raised paws and a small celebratory bounce.',swat:'Jabba draws his paw back and strikes.',charge:'Jabba tucks his limbs and rolls.',default:'Cyan spectral spit, matching the possession magic.'});\nconst $=id=>");
+fs.writeFileSync(target+'preview.html',html);fs.writeFileSync(target+'preview.js',js);

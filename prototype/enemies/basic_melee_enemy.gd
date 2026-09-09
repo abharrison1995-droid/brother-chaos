@@ -47,6 +47,7 @@ func _setup_sprite() -> void:
 		return
 	_sprite.sprite_frames = EnemySpriteSetup.build(profile)
 	_sprite.play("idle")
+	ApprovedSpriteLibrary.align_feet(_sprite, 26.0, -30.0)
 	body_visual.visible = false
 
 

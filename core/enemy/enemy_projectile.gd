@@ -18,6 +18,7 @@ signal destroyed
 
 ## Presentation only — empty path keeps the placeholder Visual polygon.
 @export var sprite_sheet_path: String = ""
+@export var approved_sprite_id: StringName = &""
 @export var sprite_row: int = 0
 @export var sprite_frame_count: int = 1
 
@@ -51,8 +52,8 @@ func configure(damage: float, knockback: Vector2, hitbox_size: Vector2, new_velo
 func _ready() -> void:
 	set_multiplayer_authority(NetworkConstants.HOST_PEER_ID)
 	hitbox.hit_confirmed.connect(_on_hit_confirmed)
-	if _sprite != null and not sprite_sheet_path.is_empty():
-		_sprite.sprite_frames = EnemySpriteSetup.build_single(sprite_sheet_path, sprite_row, sprite_frame_count, 12.0, true)
+	if _sprite != null and (not approved_sprite_id.is_empty() or not sprite_sheet_path.is_empty()):
+		_sprite.sprite_frames = ApprovedSpriteLibrary.frames(approved_sprite_id) if not approved_sprite_id.is_empty() else EnemySpriteSetup.build_single(sprite_sheet_path, sprite_row, sprite_frame_count, 12.0, true)
 		_sprite.play("default")
 		if _visual != null:
 			_visual.visible = false

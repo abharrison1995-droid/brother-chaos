@@ -35,6 +35,13 @@ func _exit_tree() -> void:
 
 
 func _start_from_command_line() -> void:
+	if get_tree().has_meta(&"town_join_address"):
+		var address: String = str(get_tree().get_meta(&"town_join_address"))
+		get_tree().remove_meta(&"town_join_address")
+		var result: Error = NetworkSession.start_host() if address.is_empty() else NetworkSession.join_host(address)
+		if result != OK:
+			_status.text = "Session failed: %s" % error_string(result)
+		return
 	var arguments: PackedStringArray = OS.get_cmdline_user_args()
 	var quit_after_seconds: float = 0.0
 	var port: int = NetworkConstants.DEFAULT_PORT
@@ -92,6 +99,7 @@ func _spawn_player(peer_id: int, character_id: StringName) -> void:
 	player.configure(peer_id, character_id, _profile_for(character_id), _combat_profile_for(character_id), _survival_profile_for(character_id), REVIVE_TUNING)
 	_players.add_child(player)
 	_spawned_players[peer_id] = player
+	NetworkSession.acknowledge_player_spawn(peer_id)
 	player_spawned.emit(player)
 	print("[ROOM] Player spawned: peer=%d character=%s local=%s" % [peer_id, character_id, player.is_locally_controlled()])
 	_status.text = "Players: %d | %s" % [_spawned_players.size(), "host" if multiplayer.is_server() else "client"]
