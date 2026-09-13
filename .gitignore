@@ -17,3 +17,13 @@ data_*/
 # System / editor files
 .DS_Store
 Thumbs.db
+
+# Generated animation footage stays local; Git tracks the extracted sprite
+# atlases, Godot resources, specs, hashes, and review documentation instead.
+*.mp4
+*.webm
+*.mov
+*.avi
+deliverables/**/*.zip
+**/__pycache__/
+*.pyc

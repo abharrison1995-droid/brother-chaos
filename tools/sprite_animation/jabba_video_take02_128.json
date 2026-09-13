@@ -1,0 +1,17 @@
+{
+  "clip_id": "jabba-heavy-swat-take02-128",
+  "animation_name": "swat",
+  "fps": 24,
+  "cell_size": 128,
+  "columns": 8,
+  "rows": 5,
+  "key_color": [255, 0, 255],
+  "key_tolerance": 140,
+  "despill_magenta": true,
+  "crop": [200, 60, 800, 580],
+  "source_ground": [610, 592],
+  "output_ground": [64, 108],
+  "trim_start": 0.958333,
+  "trim_duration": 1.36,
+  "timing_seconds": {"startup": 0.55, "active": 0.16, "recovery": 0.65, "contact": 0.63}
+}

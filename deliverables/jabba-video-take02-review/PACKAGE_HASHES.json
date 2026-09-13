@@ -1,0 +1,20 @@
+{
+  "128/jabba-heavy-swat-take02-128-sheet.json": "ed9ef62a296078f47a7baace663b309215a5475631c9405f4da20d984e7b90b0",
+  "128/jabba-heavy-swat-take02-128-sheet.png": "84cd870d4f52f8f6c29349f186651c6e6846e4f89d417687ae510f5c1b4ead32",
+  "128/jabba-heavy-swat-take02-128.tres": "f725c966393e1ac036c7d83ef9d42cf2707eddbf7d0e82fb19ba6ec62b8d79a1",
+  "128/process.log": "ed9ef62a296078f47a7baace663b309215a5475631c9405f4da20d984e7b90b0",
+  "128/spec.json": "90d01b389eee307b15a758d248fe4edd10f9ed49316e6a902dee1d3c602a934e",
+  "512/jabba-heavy-swat-take02-512-sheet.json": "d4d8f5445132db672ce30612ec20a3115223352e1de0d71a07ee37461ac2e1d2",
+  "512/jabba-heavy-swat-take02-512-sheet.png": "539b52c9861ef0014c07a17d76ff1ed2cb8eb48659ed1533f47096e381412441",
+  "512/jabba-heavy-swat-take02-512.tres": "37b9cf496b1c18d19cf3aa55b98b9582594b66dae17d6aa3d0280b7cd12d305a",
+  "512/process.log": "d4d8f5445132db672ce30612ec20a3115223352e1de0d71a07ee37461ac2e1d2",
+  "512/spec.json": "ed616c5c8e273ada54b4f7ecd9dd9337331767c0c63d268be3947676d5b457de",
+  "README.md": "332980001b55c211889f2f1075896938fd08fba756ec63bfd39230c152d67869",
+  "VALIDATION.md": "45f6d50b993fada4d3bb813095906cd3af94dc0bfb5d83dbb9c16a2c933ed326",
+  "preview/jabba-heavy-swat-take02-atlas-darkbg-paused.mp4": "aa0da276252f0edb1e9f873338b0f62f4a198a78d6989e1ca18f0dd67f8f41d5",
+  "preview/jabba-heavy-swat-take02-atlas512-darkbg-paused.mp4": "ab9fa681fad8cb96933721ae1a3ec83516fd15b0208bfcd68f2d082873e9427e",
+  "preview/jabba-heavy-swat-take02-review.mp4": "c995a341fa0488173512f0535609aa6357c20bd704414c1b31a79577726f8f58",
+  "render_previews.py": "732e95c2f3212f0bbff8d283ec5ad8431e6566a32ac1763c12ee80ab971d74cc",
+  "reproduce.sh": "e405b84d62cdf3d06e8382424eb167f20423875a5db2c2fa8adc2ddab01e0378",
+  "source/jabba-take02.mp4": "16f46d3e3ad8f60d7bf1785565332babd6c3bf001a1afdfbf00c311c8522dd3a"
+}

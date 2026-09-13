@@ -1,0 +1,315 @@
+{
+  "scope": "Enemy video handoff; candidate and placeholder sources, not approved final art",
+  "files": [
+    {
+      "file": "sprites/jabba-dark-master-CANDIDATE.png",
+      "source": "assets/sprite-cleanup/pilot-candidate/jabba-heavy-swat-master-concept.png",
+      "sha256": "72f1872d9660b106f28807dd3c9f326eaa459b0a1346987d219325426d8fac8f"
+    },
+    {
+      "file": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "source": "assets/sprite-cleanup/enemies-v2/scrapper_noir-master.png",
+      "sha256": "2ed72acc90dd00f305adde680762902fcd7edeab7bebdd47165dc6a8759fbca1"
+    },
+    {
+      "file": "sprites/siam-bruiser-CURRENT-PLACEHOLDER.png",
+      "source": "assets/sprite-cleanup/enemies-v2/siam_bruiser-master.png",
+      "sha256": "94049bdc083404d07e6e0b206de537e9025970d9fa7e92269ab5bc0d88209fa0"
+    },
+    {
+      "file": "sprites/biscuit-spitter-CURRENT-PLACEHOLDER.png",
+      "source": "assets/sprite-cleanup/enemies-v2/biscuit_spitter-master.png",
+      "sha256": "ebf38f861922ba6e8e1c0dd3ab037f4acebaf4e5407a626df87cdc4082e2f565"
+    },
+    {
+      "file": "sprites/jabba-CURRENT-IDENTITY-REFERENCE.png",
+      "source": "assets/sprite-cleanup/enemies-v2/jabba-master.png",
+      "sha256": "8afe4bbbd78a5e83636a196ac2f2b76e556fe23f7506cedd4d29c764ceac9bd1"
+    },
+    {
+      "file": "sprites/biscuit-projectile-CURRENT-PLACEHOLDER.png",
+      "source": "assets/sprite-cleanup/action-completion-v1/biscuit_projectile-idle-128.png",
+      "sha256": "d3ad63e765e3aea7b3a5f45f7bfee3e3bdb3b3421664365ebff06f8eeda6748e"
+    }
+  ],
+  "jobs": [
+    {
+      "prompt": "video-prompts/scrapper-noir--idle.txt",
+      "character": "scrapper-noir",
+      "clip": "idle",
+      "runtime_clip": "idle",
+      "master": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "loop": true,
+      "optional": false,
+      "timing": "One calm roughly 2-second cycle. This is an authoring suggestion, not a combat timing requirement."
+    },
+    {
+      "prompt": "video-prompts/scrapper-noir--walk.txt",
+      "character": "scrapper-noir",
+      "clip": "walk",
+      "runtime_clip": "walk",
+      "master": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "loop": true,
+      "optional": false,
+      "timing": "One complete roughly 1-second gait cycle; slower heavy cadence for Jabba/Siam, controlled lighter cadence for Scrapper/Biscuit. Final speed will match runtime movement."
+    },
+    {
+      "prompt": "video-prompts/scrapper-noir--hurt.txt",
+      "character": "scrapper-noir",
+      "clip": "hurt",
+      "runtime_clip": "hurt",
+      "master": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Author roughly 0.4 seconds of coherent flinch/recovery, with short still handles. This is source material; the game currently uses shorter reaction windows that will be aligned during integration."
+    },
+    {
+      "prompt": "video-prompts/scrapper-noir--dead.txt",
+      "character": "scrapper-noir",
+      "clip": "dead",
+      "runtime_clip": "dead",
+      "master": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Roughly 1.2 seconds for the collapse, followed by a clear still final hold. Proposed source duration; final runtime timing remains an integration choice."
+    },
+    {
+      "prompt": "video-prompts/siam-bruiser--idle.txt",
+      "character": "siam-bruiser",
+      "clip": "idle",
+      "runtime_clip": "idle",
+      "master": "sprites/siam-bruiser-CURRENT-PLACEHOLDER.png",
+      "loop": true,
+      "optional": false,
+      "timing": "One calm roughly 2-second cycle. This is an authoring suggestion, not a combat timing requirement."
+    },
+    {
+      "prompt": "video-prompts/siam-bruiser--walk.txt",
+      "character": "siam-bruiser",
+      "clip": "walk",
+      "runtime_clip": "walk",
+      "master": "sprites/siam-bruiser-CURRENT-PLACEHOLDER.png",
+      "loop": true,
+      "optional": false,
+      "timing": "One complete roughly 1-second gait cycle; slower heavy cadence for Jabba/Siam, controlled lighter cadence for Scrapper/Biscuit. Final speed will match runtime movement."
+    },
+    {
+      "prompt": "video-prompts/siam-bruiser--hurt.txt",
+      "character": "siam-bruiser",
+      "clip": "hurt",
+      "runtime_clip": "hurt",
+      "master": "sprites/siam-bruiser-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Author roughly 0.4 seconds of coherent flinch/recovery, with short still handles. This is source material; the game currently uses shorter reaction windows that will be aligned during integration."
+    },
+    {
+      "prompt": "video-prompts/siam-bruiser--dead.txt",
+      "character": "siam-bruiser",
+      "clip": "dead",
+      "runtime_clip": "dead",
+      "master": "sprites/siam-bruiser-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Roughly 1.2 seconds for the collapse, followed by a clear still final hold. Proposed source duration; final runtime timing remains an integration choice."
+    },
+    {
+      "prompt": "video-prompts/biscuit-spitter--idle.txt",
+      "character": "biscuit-spitter",
+      "clip": "idle",
+      "runtime_clip": "idle",
+      "master": "sprites/biscuit-spitter-CURRENT-PLACEHOLDER.png",
+      "loop": true,
+      "optional": false,
+      "timing": "One calm roughly 2-second cycle. This is an authoring suggestion, not a combat timing requirement."
+    },
+    {
+      "prompt": "video-prompts/biscuit-spitter--walk.txt",
+      "character": "biscuit-spitter",
+      "clip": "walk",
+      "runtime_clip": "walk",
+      "master": "sprites/biscuit-spitter-CURRENT-PLACEHOLDER.png",
+      "loop": true,
+      "optional": false,
+      "timing": "One complete roughly 1-second gait cycle; slower heavy cadence for Jabba/Siam, controlled lighter cadence for Scrapper/Biscuit. Final speed will match runtime movement."
+    },
+    {
+      "prompt": "video-prompts/biscuit-spitter--hurt.txt",
+      "character": "biscuit-spitter",
+      "clip": "hurt",
+      "runtime_clip": "hurt",
+      "master": "sprites/biscuit-spitter-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Author roughly 0.4 seconds of coherent flinch/recovery, with short still handles. This is source material; the game currently uses shorter reaction windows that will be aligned during integration."
+    },
+    {
+      "prompt": "video-prompts/biscuit-spitter--dead.txt",
+      "character": "biscuit-spitter",
+      "clip": "dead",
+      "runtime_clip": "dead",
+      "master": "sprites/biscuit-spitter-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Roughly 1.2 seconds for the collapse, followed by a clear still final hold. Proposed source duration; final runtime timing remains an integration choice."
+    },
+    {
+      "prompt": "video-prompts/jabba--idle.txt",
+      "character": "jabba",
+      "clip": "idle",
+      "runtime_clip": "idle",
+      "master": "sprites/jabba-dark-master-CANDIDATE.png",
+      "loop": true,
+      "optional": false,
+      "timing": "One calm roughly 2-second cycle. This is an authoring suggestion, not a combat timing requirement."
+    },
+    {
+      "prompt": "video-prompts/jabba--walk.txt",
+      "character": "jabba",
+      "clip": "walk",
+      "runtime_clip": "walk",
+      "master": "sprites/jabba-dark-master-CANDIDATE.png",
+      "loop": true,
+      "optional": false,
+      "timing": "One complete roughly 1-second gait cycle; slower heavy cadence for Jabba/Siam, controlled lighter cadence for Scrapper/Biscuit. Final speed will match runtime movement."
+    },
+    {
+      "prompt": "video-prompts/jabba--hurt.txt",
+      "character": "jabba",
+      "clip": "hurt",
+      "runtime_clip": "hurt",
+      "master": "sprites/jabba-dark-master-CANDIDATE.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Author roughly 0.4 seconds of coherent flinch/recovery, with short still handles. This is source material; the game currently uses shorter reaction windows that will be aligned during integration."
+    },
+    {
+      "prompt": "video-prompts/jabba--dead.txt",
+      "character": "jabba",
+      "clip": "dead",
+      "runtime_clip": "dead",
+      "master": "sprites/jabba-dark-master-CANDIDATE.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Roughly 1.2 seconds for the collapse, followed by a clear still final hold. Proposed source duration; final runtime timing remains an integration choice."
+    },
+    {
+      "prompt": "video-prompts/scrapper-noir--attack.txt",
+      "character": "scrapper-noir",
+      "clip": "attack",
+      "runtime_clip": "attack",
+      "master": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Action-only gameplay target 0.80s: startup 0.28s, active strike 0.12s, recovery 0.40s. Contact should read within action time 0.28\u20130.40s. These are current baseline values, not final rebalance."
+    },
+    {
+      "prompt": "video-prompts/siam-bruiser--attack.txt",
+      "character": "siam-bruiser",
+      "clip": "attack",
+      "runtime_clip": "attack",
+      "master": "sprites/siam-bruiser-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Action-only gameplay target 1.36s: startup 0.55s, active 0.16s, recovery 0.65s. Contact must read within 0.55\u20130.71s; aim near 0.63s. Baseline, not final rebalance."
+    },
+    {
+      "prompt": "video-prompts/biscuit-spitter--attack.txt",
+      "character": "biscuit-spitter",
+      "clip": "attack",
+      "runtime_clip": "attack",
+      "master": "sprites/biscuit-spitter-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Action-only target 1.08s: startup 0.45s, active release 0.08s, recovery 0.55s. Mouth release at about 0.45s from action start, matching the start of the active phase. Baseline, not final rebalance."
+    },
+    {
+      "prompt": "video-prompts/jabba--swat.txt",
+      "character": "jabba",
+      "clip": "swat",
+      "runtime_clip": "swat",
+      "master": "sprites/jabba-dark-master-CANDIDATE.png",
+      "loop": false,
+      "optional": false,
+      "timing": "PILOT FIRST. Action-only target 1.36s: anticipation 0.55s, active 0.16s, recovery 0.65s. Visible contact around 0.63s within the 0.55\u20130.71s active interval. Add still handles outside the action."
+    },
+    {
+      "prompt": "video-prompts/jabba--slam.txt",
+      "character": "jabba",
+      "clip": "slam",
+      "runtime_clip": "slam",
+      "master": "sprites/jabba-dark-master-CANDIDATE.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Action-only target 2.10s: preparation 0.95s, active impact 0.20s, recovery 0.95s. Contact within 0.95\u20131.15s. Retain a clear exploitable recovery."
+    },
+    {
+      "prompt": "video-prompts/jabba--charge.txt",
+      "character": "jabba",
+      "clip": "charge",
+      "runtime_clip": "charge",
+      "master": "sprites/jabba-dark-master-CANDIDATE.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Action-only target 1.50s: preparation 0.35s, rolling active movement 0.60s, recovery 0.55s. Maintain readable silhouette through the roll."
+    },
+    {
+      "prompt": "video-prompts/hopper--pounce.txt",
+      "character": "hopper",
+      "clip": "pounce",
+      "runtime_clip": "attack (current shared airborne placeholder)",
+      "master": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": false,
+      "timing": "Crouch target 0.40s; airborne duration varies with game trajectory (a source example around 0.65s is useful, not a fixed requirement); landing recovery 0.60s. Descending damage is a separate 0.12s window. This complete reference take will be split/aligned; it cannot be fed into the Jabba swat spec unchanged."
+    },
+    {
+      "prompt": "optional-hopper-split-prompts/hopper--crouch.txt",
+      "character": "hopper",
+      "clip": "crouch",
+      "runtime_clip": "future crouch",
+      "master": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": true,
+      "timing": "0.40s crouch preparation, still handles."
+    },
+    {
+      "prompt": "optional-hopper-split-prompts/hopper--rise.txt",
+      "character": "hopper",
+      "clip": "rise",
+      "runtime_clip": "future rise",
+      "master": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": true,
+      "timing": "Variable runtime ascent; source example about 0.35s, not a fixed gameplay duration."
+    },
+    {
+      "prompt": "optional-hopper-split-prompts/hopper--fall.txt",
+      "character": "hopper",
+      "clip": "fall",
+      "runtime_clip": "future fall",
+      "master": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": true,
+      "timing": "Variable descent; source example about 0.30s, with a clear brief dangerous extension. Runtime active window is 0.12s."
+    },
+    {
+      "prompt": "optional-hopper-split-prompts/hopper--land.txt",
+      "character": "hopper",
+      "clip": "land",
+      "runtime_clip": "future land",
+      "master": "sprites/scrapper-noir-CURRENT-PLACEHOLDER.png",
+      "loop": false,
+      "optional": true,
+      "timing": "0.60s recovery target, still handles."
+    },
+    {
+      "prompt": "video-prompts/biscuit-projectile--default.txt",
+      "character": "biscuit-projectile",
+      "clip": "default",
+      "master": "sprites/biscuit-projectile-CURRENT-PLACEHOLDER.png",
+      "loop": true,
+      "optional": false
+    }
+  ]
+}

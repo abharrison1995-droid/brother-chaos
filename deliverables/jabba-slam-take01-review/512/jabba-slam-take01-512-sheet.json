@@ -1,0 +1,310 @@
+{
+  "status": "candidate_pending_review",
+  "clip_id": "jabba-slam-take01-512",
+  "animation_name": "slam",
+  "loop": false,
+  "source_video": "deliverables/jabba-slam-take01-review/phase-aligned/jabba-slam-take01-aligned.mp4",
+  "source_sha256": "af7af04daef7e599ddebd3cee45474c426c77781e495643032d82d86b679ee9f",
+  "source_duration": 2.125,
+  "trim_start": 0.0,
+  "trim_duration": 2.1,
+  "fps": 24.0,
+  "cell_size": 512,
+  "columns": 8,
+  "rows": 7,
+  "frame_count": 51,
+  "crop": [
+    240,
+    0,
+    800,
+    700
+  ],
+  "source_ground": [
+    610.0,
+    650.0
+  ],
+  "output_ground": [
+    256.0,
+    432.0
+  ],
+  "key_color": [
+    240.0,
+    29.0,
+    230.0
+  ],
+  "key_tolerance": 105.0,
+  "despill_magenta": false,
+  "keep_largest_component": true,
+  "timing_seconds": {
+    "startup": 0.95,
+    "active": 0.2,
+    "recovery": 0.95,
+    "contact": 1.05
+  },
+  "contact_timestamp": 1.05,
+  "spriteframes_candidate": "deliverables/jabba-slam-take01-review/512/jabba-slam-take01-512.tres",
+  "frames": [
+    {
+      "frame": 0,
+      "timestamp": 0.0,
+      "clip_time": 0.0
+    },
+    {
+      "frame": 1,
+      "timestamp": 0.041176470588235294,
+      "clip_time": 0.041176470588235294
+    },
+    {
+      "frame": 2,
+      "timestamp": 0.08235294117647059,
+      "clip_time": 0.08235294117647059
+    },
+    {
+      "frame": 3,
+      "timestamp": 0.1235294117647059,
+      "clip_time": 0.1235294117647059
+    },
+    {
+      "frame": 4,
+      "timestamp": 0.16470588235294117,
+      "clip_time": 0.16470588235294117
+    },
+    {
+      "frame": 5,
+      "timestamp": 0.20588235294117646,
+      "clip_time": 0.20588235294117646
+    },
+    {
+      "frame": 6,
+      "timestamp": 0.2470588235294118,
+      "clip_time": 0.2470588235294118
+    },
+    {
+      "frame": 7,
+      "timestamp": 0.2882352941176471,
+      "clip_time": 0.2882352941176471
+    },
+    {
+      "frame": 8,
+      "timestamp": 0.32941176470588235,
+      "clip_time": 0.32941176470588235
+    },
+    {
+      "frame": 9,
+      "timestamp": 0.37058823529411766,
+      "clip_time": 0.37058823529411766
+    },
+    {
+      "frame": 10,
+      "timestamp": 0.4117647058823529,
+      "clip_time": 0.4117647058823529
+    },
+    {
+      "frame": 11,
+      "timestamp": 0.45294117647058824,
+      "clip_time": 0.45294117647058824
+    },
+    {
+      "frame": 12,
+      "timestamp": 0.4941176470588236,
+      "clip_time": 0.4941176470588236
+    },
+    {
+      "frame": 13,
+      "timestamp": 0.5352941176470588,
+      "clip_time": 0.5352941176470588
+    },
+    {
+      "frame": 14,
+      "timestamp": 0.5764705882352942,
+      "clip_time": 0.5764705882352942
+    },
+    {
+      "frame": 15,
+      "timestamp": 0.6176470588235294,
+      "clip_time": 0.6176470588235294
+    },
+    {
+      "frame": 16,
+      "timestamp": 0.6588235294117647,
+      "clip_time": 0.6588235294117647
+    },
+    {
+      "frame": 17,
+      "timestamp": 0.7000000000000001,
+      "clip_time": 0.7000000000000001
+    },
+    {
+      "frame": 18,
+      "timestamp": 0.7411764705882353,
+      "clip_time": 0.7411764705882353
+    },
+    {
+      "frame": 19,
+      "timestamp": 0.7823529411764706,
+      "clip_time": 0.7823529411764706
+    },
+    {
+      "frame": 20,
+      "timestamp": 0.8235294117647058,
+      "clip_time": 0.8235294117647058
+    },
+    {
+      "frame": 21,
+      "timestamp": 0.8647058823529412,
+      "clip_time": 0.8647058823529412
+    },
+    {
+      "frame": 22,
+      "timestamp": 0.9058823529411765,
+      "clip_time": 0.9058823529411765
+    },
+    {
+      "frame": 23,
+      "timestamp": 0.9470588235294118,
+      "clip_time": 0.9470588235294118
+    },
+    {
+      "frame": 24,
+      "timestamp": 0.9882352941176472,
+      "clip_time": 0.9882352941176472
+    },
+    {
+      "frame": 25,
+      "timestamp": 1.0294117647058822,
+      "clip_time": 1.0294117647058822
+    },
+    {
+      "frame": 26,
+      "timestamp": 1.0705882352941176,
+      "clip_time": 1.0705882352941176
+    },
+    {
+      "frame": 27,
+      "timestamp": 1.111764705882353,
+      "clip_time": 1.111764705882353
+    },
+    {
+      "frame": 28,
+      "timestamp": 1.1529411764705884,
+      "clip_time": 1.1529411764705884
+    },
+    {
+      "frame": 29,
+      "timestamp": 1.1941176470588237,
+      "clip_time": 1.1941176470588237
+    },
+    {
+      "frame": 30,
+      "timestamp": 1.2352941176470589,
+      "clip_time": 1.2352941176470589
+    },
+    {
+      "frame": 31,
+      "timestamp": 1.2764705882352942,
+      "clip_time": 1.2764705882352942
+    },
+    {
+      "frame": 32,
+      "timestamp": 1.3176470588235294,
+      "clip_time": 1.3176470588235294
+    },
+    {
+      "frame": 33,
+      "timestamp": 1.3588235294117645,
+      "clip_time": 1.3588235294117645
+    },
+    {
+      "frame": 34,
+      "timestamp": 1.4000000000000001,
+      "clip_time": 1.4000000000000001
+    },
+    {
+      "frame": 35,
+      "timestamp": 1.4411764705882353,
+      "clip_time": 1.4411764705882353
+    },
+    {
+      "frame": 36,
+      "timestamp": 1.4823529411764707,
+      "clip_time": 1.4823529411764707
+    },
+    {
+      "frame": 37,
+      "timestamp": 1.523529411764706,
+      "clip_time": 1.523529411764706
+    },
+    {
+      "frame": 38,
+      "timestamp": 1.5647058823529412,
+      "clip_time": 1.5647058823529412
+    },
+    {
+      "frame": 39,
+      "timestamp": 1.6058823529411765,
+      "clip_time": 1.6058823529411765
+    },
+    {
+      "frame": 40,
+      "timestamp": 1.6470588235294117,
+      "clip_time": 1.6470588235294117
+    },
+    {
+      "frame": 41,
+      "timestamp": 1.6882352941176473,
+      "clip_time": 1.6882352941176473
+    },
+    {
+      "frame": 42,
+      "timestamp": 1.7294117647058824,
+      "clip_time": 1.7294117647058824
+    },
+    {
+      "frame": 43,
+      "timestamp": 1.7705882352941176,
+      "clip_time": 1.7705882352941176
+    },
+    {
+      "frame": 44,
+      "timestamp": 1.811764705882353,
+      "clip_time": 1.811764705882353
+    },
+    {
+      "frame": 45,
+      "timestamp": 1.8529411764705883,
+      "clip_time": 1.8529411764705883
+    },
+    {
+      "frame": 46,
+      "timestamp": 1.8941176470588237,
+      "clip_time": 1.8941176470588237
+    },
+    {
+      "frame": 47,
+      "timestamp": 1.9352941176470588,
+      "clip_time": 1.9352941176470588
+    },
+    {
+      "frame": 48,
+      "timestamp": 1.9764705882352944,
+      "clip_time": 1.9764705882352944
+    },
+    {
+      "frame": 49,
+      "timestamp": 2.0176470588235293,
+      "clip_time": 2.0176470588235293
+    },
+    {
+      "frame": 50,
+      "timestamp": 2.0588235294117645,
+      "clip_time": 2.0588235294117645
+    }
+  ],
+  "review_gates": [
+    "continuity",
+    "ground anchor",
+    "edge clipping",
+    "despill",
+    "contact timing"
+  ]
+}

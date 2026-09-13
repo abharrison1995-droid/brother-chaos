@@ -1,0 +1,18 @@
+VIDEO GENERATION JOB
+Attach: sprites/biscuit-spitter-CURRENT-PLACEHOLDER.png
+Save returned video as: biscuit-spitter--idle--take01.mp4
+
+COPY FROM HERE INTO YOUR VIDEO GENERATOR:
+
+Animate ONLY the single creature in the attached master image. Preserve its exact anatomy, proportions, fur markings, eyes, clothing, palette and ink texture across every frame. Treat the complete body as one coherent living creature with connected, natural movement. Do not animate separate cutout limbs or visibly hinge joints. Do not redesign it during the video.
+
+Locked side-view camera at the same angle as the attached image; maintain its facing throughout, no turns or perspective shifts. Fixed camera, scale and lighting. Full body, tail, ears, paws and extended attack silhouette remain inside the frame with generous padding. Use one flat solid magenta #FF00FF background, no gradient, floor texture, cast shadow, scenery, opponent, text, watermark or interface. Preserve existing cyan markings where present; do not add flashing effects.
+
+Movement must have believable weight: readable anticipation, decisive movement, connected body follow-through and deliberate recovery. Avoid rubbery stretching, floaty feet, camera shake, excessive motion blur, anatomy changes, extra limbs and unrequested attacks. For grounded actions keep a consistent invisible ground line. Keep the root/body position stable within the canvas; small weight shifts are welcome. Do not bake forward travel across the frame into a grounded attack or walk cycle: the game moves the actor separately.
+
+Biscuit Spitter is a light ginger striped cat with pale muzzle/paws and cyan eyes/markings. Its attack is a spectral spit from the mouth, not throwing a physical biscuit with a hand.
+
+ACTION: Stay alert in the source stance. Slow subtle breathing through chest and belly, restrained ear/tail movement, planted support paws. No walking, attack or exaggerated bounce.
+
+TIMING: One calm roughly 2-second cycle. This is an authoring suggestion, not a combat timing requirement.
+Create a clean repeatable cycle with matching start/end pose and motion. No cuts, fade-in or fade-out. Keep the root in place; movement across the level is handled by the game.

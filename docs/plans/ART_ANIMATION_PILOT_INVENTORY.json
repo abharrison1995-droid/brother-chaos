@@ -1,0 +1,116 @@
+{
+  "status": "inventory_ready_source_video_pending",
+  "approved_direction": "dark medieval nightmare meets underground metal print",
+  "pilot": {
+    "character": "jabba",
+    "clip": "heavy-swat",
+    "attack_resource": "res://data/enemies/jabba_swat_attack.tres",
+    "source_video": null,
+    "processor": "res://tools/sprite_animation/process_video_to_sheet.py",
+    "spec": "res://tools/sprite_animation/jabba_heavy_swat_pilot.json",
+    "runtime_destination_after_acceptance": "Pending pilot acceptance: keep atlas and SpriteFrames together in a versioned approved asset directory.",
+    "candidate_resource": "res://assets/sprite-cleanup/pilot-candidate/jabba-heavy-swat.tres",
+    "runtime_clip": "swat",
+    "promotion": "Overlay accepted swat SpriteFrames after existing Jabba overlays; PNG copy alone does not integrate."
+  },
+  "required_clips": [
+    {
+      "character": "scrapper_noir",
+      "source_profile": "fast_street_cat_profile.tres",
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "dead"
+      ],
+      "status": "existing_placeholder"
+    },
+    {
+      "character": "siam_bruiser",
+      "source_profile": "tank_street_cat_profile.tres",
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "dead"
+      ],
+      "status": "existing_placeholder"
+    },
+    {
+      "character": "biscuit_spitter",
+      "source_profile": "ranged_street_cat_profile.tres",
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "dead"
+      ],
+      "status": "existing_placeholder"
+    },
+    {
+      "character": "hopping_street_cat",
+      "source_profile": "hopping_street_cat_profile.tres",
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hurt",
+        "dead"
+      ],
+      "status": "existing_placeholder"
+    },
+    {
+      "character": "jabba",
+      "clip": "idle",
+      "loop": true,
+      "status": "existing_placeholder"
+    },
+    {
+      "character": "jabba",
+      "clip": "walk",
+      "loop": true,
+      "status": "existing_placeholder"
+    },
+    {
+      "character": "jabba",
+      "clip": "heavy_swat",
+      "loop": false,
+      "status": "pilot_pending_video"
+    },
+    {
+      "character": "jabba",
+      "clip": "slam",
+      "loop": false,
+      "status": "existing_placeholder"
+    },
+    {
+      "character": "jabba",
+      "clip": "charge",
+      "loop": false,
+      "status": "existing_placeholder"
+    },
+    {
+      "character": "jabba",
+      "clip": "hurt",
+      "loop": false,
+      "status": "existing_placeholder"
+    },
+    {
+      "character": "jabba",
+      "clip": "dead",
+      "loop": false,
+      "status": "existing_placeholder"
+    }
+  ],
+  "review_gates": [
+    "continuity",
+    "planted ground anchor",
+    "weapon/anatomy consistency",
+    "contact sync",
+    "avoidability on keyboard/mobile/co-op",
+    "memory/performance"
+  ]
+}

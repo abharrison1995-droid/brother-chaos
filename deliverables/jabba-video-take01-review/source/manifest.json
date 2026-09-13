@@ -1,0 +1,10 @@
+{
+  "original_filename": "gemini_generated_video_D72F5ED4.mp4",
+  "source_sha256": "f4d548573028fae4eda840e1d5955ed336a788b8944515dbd94b1e119999f459",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "duration_seconds": 10.005,
+  "status": "rejected_for_sprite_extraction_clipped_anatomy",
+  "frame_samples_seconds": 0.5
+}

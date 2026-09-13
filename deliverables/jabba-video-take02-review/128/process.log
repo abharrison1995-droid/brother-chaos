@@ -1,0 +1,218 @@
+{
+  "status": "candidate_pending_review",
+  "clip_id": "jabba-heavy-swat-take02-128",
+  "animation_name": "swat",
+  "source_video": "/home/swarm/Desktop/BROTHER CHAOS/deliverables/jabba-video-take02-review/source/jabba-take02.mp4",
+  "source_sha256": "16f46d3e3ad8f60d7bf1785565332babd6c3bf001a1afdfbf00c311c8522dd3a",
+  "source_duration": 10.005,
+  "trim_start": 0.958333,
+  "trim_duration": 1.36,
+  "fps": 24.0,
+  "cell_size": 128,
+  "columns": 8,
+  "rows": 5,
+  "frame_count": 33,
+  "crop": [
+    200,
+    60,
+    800,
+    580
+  ],
+  "source_ground": [
+    610.0,
+    592.0
+  ],
+  "output_ground": [
+    64.0,
+    108.0
+  ],
+  "key_color": [
+    255.0,
+    0.0,
+    255.0
+  ],
+  "key_tolerance": 140.0,
+  "despill_magenta": false,
+  "timing_seconds": {
+    "startup": 0.55,
+    "active": 0.16,
+    "recovery": 0.65,
+    "contact": 0.63
+  },
+  "contact_timestamp": 1.588333,
+  "spriteframes_candidate": "/home/swarm/Desktop/BROTHER CHAOS/deliverables/jabba-video-take02-review/128/jabba-heavy-swat-take02-128.tres",
+  "frames": [
+    {
+      "frame": 0,
+      "timestamp": 0.958333,
+      "clip_time": 0.0
+    },
+    {
+      "frame": 1,
+      "timestamp": 0.9995451212121212,
+      "clip_time": 0.041212121212121214
+    },
+    {
+      "frame": 2,
+      "timestamp": 1.0407572424242424,
+      "clip_time": 0.08242424242424243
+    },
+    {
+      "frame": 3,
+      "timestamp": 1.0819693636363636,
+      "clip_time": 0.12363636363636364
+    },
+    {
+      "frame": 4,
+      "timestamp": 1.123181484848485,
+      "clip_time": 0.16484848484848486
+    },
+    {
+      "frame": 5,
+      "timestamp": 1.1643936060606062,
+      "clip_time": 0.20606060606060608
+    },
+    {
+      "frame": 6,
+      "timestamp": 1.2056057272727272,
+      "clip_time": 0.24727272727272728
+    },
+    {
+      "frame": 7,
+      "timestamp": 1.2468178484848484,
+      "clip_time": 0.2884848484848485
+    },
+    {
+      "frame": 8,
+      "timestamp": 1.2880299696969697,
+      "clip_time": 0.3296969696969697
+    },
+    {
+      "frame": 9,
+      "timestamp": 1.329242090909091,
+      "clip_time": 0.3709090909090909
+    },
+    {
+      "frame": 10,
+      "timestamp": 1.3704542121212122,
+      "clip_time": 0.41212121212121217
+    },
+    {
+      "frame": 11,
+      "timestamp": 1.4116663333333332,
+      "clip_time": 0.45333333333333337
+    },
+    {
+      "frame": 12,
+      "timestamp": 1.4528784545454545,
+      "clip_time": 0.49454545454545457
+    },
+    {
+      "frame": 13,
+      "timestamp": 1.4940905757575758,
+      "clip_time": 0.5357575757575758
+    },
+    {
+      "frame": 14,
+      "timestamp": 1.535302696969697,
+      "clip_time": 0.576969696969697
+    },
+    {
+      "frame": 15,
+      "timestamp": 1.5765148181818183,
+      "clip_time": 0.6181818181818183
+    },
+    {
+      "frame": 16,
+      "timestamp": 1.6177269393939393,
+      "clip_time": 0.6593939393939394
+    },
+    {
+      "frame": 17,
+      "timestamp": 1.6589390606060608,
+      "clip_time": 0.7006060606060607
+    },
+    {
+      "frame": 18,
+      "timestamp": 1.7001511818181818,
+      "clip_time": 0.7418181818181818
+    },
+    {
+      "frame": 19,
+      "timestamp": 1.7413633030303033,
+      "clip_time": 0.7830303030303032
+    },
+    {
+      "frame": 20,
+      "timestamp": 1.7825754242424243,
+      "clip_time": 0.8242424242424243
+    },
+    {
+      "frame": 21,
+      "timestamp": 1.8237875454545454,
+      "clip_time": 0.8654545454545455
+    },
+    {
+      "frame": 22,
+      "timestamp": 1.8649996666666668,
+      "clip_time": 0.9066666666666667
+    },
+    {
+      "frame": 23,
+      "timestamp": 1.9062117878787879,
+      "clip_time": 0.9478787878787879
+    },
+    {
+      "frame": 24,
+      "timestamp": 1.9474239090909091,
+      "clip_time": 0.9890909090909091
+    },
+    {
+      "frame": 25,
+      "timestamp": 1.9886360303030304,
+      "clip_time": 1.0303030303030303
+    },
+    {
+      "frame": 26,
+      "timestamp": 2.0298481515151514,
+      "clip_time": 1.0715151515151515
+    },
+    {
+      "frame": 27,
+      "timestamp": 2.071060272727273,
+      "clip_time": 1.112727272727273
+    },
+    {
+      "frame": 28,
+      "timestamp": 2.112272393939394,
+      "clip_time": 1.153939393939394
+    },
+    {
+      "frame": 29,
+      "timestamp": 2.1534845151515154,
+      "clip_time": 1.1951515151515153
+    },
+    {
+      "frame": 30,
+      "timestamp": 2.1946966363636364,
+      "clip_time": 1.2363636363636366
+    },
+    {
+      "frame": 31,
+      "timestamp": 2.2359087575757575,
+      "clip_time": 1.2775757575757576
+    },
+    {
+      "frame": 32,
+      "timestamp": 2.277120878787879,
+      "clip_time": 1.3187878787878788
+    }
+  ],
+  "review_gates": [
+    "continuity",
+    "ground anchor",
+    "edge clipping",
+    "despill",
+    "contact timing"
+  ]
+}

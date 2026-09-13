@@ -1,0 +1,26 @@
+{
+  "clip_id": "jabba-slam-take01-512",
+  "animation_name": "slam",
+  "loop": false,
+  "fps": 24,
+  "cell_size": 512,
+  "columns": 8,
+  "rows": 7,
+  "key_color": [240, 29, 230],
+  "key_tolerance": 105,
+  "key_magenta_highlights": true,
+  "key_ground_effects": true,
+  "keep_largest_component": true,
+  "despill_magenta": false,
+  "crop": [240, 0, 800, 700],
+  "source_ground": [610, 650],
+  "output_ground": [256, 432],
+  "trim_start": 0.0,
+  "trim_duration": 2.10,
+  "timing_seconds": {
+    "startup": 0.95,
+    "active": 0.20,
+    "recovery": 0.95,
+    "contact": 1.05
+  }
+}

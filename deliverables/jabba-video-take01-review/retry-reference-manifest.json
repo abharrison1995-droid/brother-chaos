@@ -1,0 +1,10 @@
+{
+  "file": "jabba-landscape-retry-reference.png",
+  "sha256": "12a4b89b8cd128810bfd1e78e4417211e752d85a2eae72265e696f12986a8c75",
+  "width": 1672,
+  "height": 941,
+  "method": "built-in imagegen edit",
+  "source_image": "assets/sprite-cleanup/pilot-candidate/jabba-heavy-swat-master-concept.png",
+  "status": "landscape-framing-candidate",
+  "output_source": "/home/swarm/.codex/generated_images/01a088a2-60ab-7612-940e-65522e14423f/exec-a815e4eb-a7f3-4656-a1aa-8f8a35423007.png"
+}

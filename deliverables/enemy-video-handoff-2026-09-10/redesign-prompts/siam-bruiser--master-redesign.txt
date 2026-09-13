@@ -1,0 +1,8 @@
+IMAGE GENERATION / REDESIGN STEP — BEFORE FINAL VIDEO PRODUCTION
+Attach sprites/siam-bruiser-CURRENT-PLACEHOLDER.png as the IDENTITY reference. Attach selected images from style-references as STYLE references only; do not combine their characters into the output.
+
+Create ONE full-body master image of this exact cat in the same facing, proportions and distinctive markings. Siam Bruiser is a heavy cream-and-chocolate Siamese cat with a red neckerchief and cyan eyes/markings. Make weight transfer and recovery especially clear.
+Translate the rendering into dark medieval nightmare meets underground metal print: strong readable silhouette, heavy black ink masses, bone highlights, etched contours, restrained earthy vermilion and worn print texture. Keep the animal identity and cyan possession accents; do not turn it into an unrelated horned humanoid. Do not copy text, logos or specific characters from style references.
+Use a clean square composition, complete paws/tail/ears with generous motion padding, stable ground line and solid flat magenta #FF00FF background. No cast shadow, scenery or other subjects. Preserve connected anatomy. No sprite sheet, no collage, no words. Produce a high-resolution single master with crisp silhouette and less interior detail than a poster.
+
+Choose and inspect ONE consistent result before generating any animation videos. Use that same selected master for every clip. These placeholder images are for identity/pipeline testing; do not treat video generation from them as the completed dark-style art overhaul.

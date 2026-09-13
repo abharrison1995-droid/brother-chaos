@@ -1,0 +1,6 @@
+Attach: sprites/biscuit-projectile-CURRENT-PLACEHOLDER.png
+Save returned video as: biscuit-projectile--default--take01.mp4
+
+COPY FROM HERE INTO YOUR VIDEO GENERATOR:
+
+Animate the single cyan spectral spit projectile in the attached image. Preserve its bright compact head, cyan colour and short trailing spectral wisps; it is not a solid biscuit. Keep the projectile head fixed in the middle of a flat magenta #FF00FF background. The trail streams behind it and subtly ripples to imply forward flight in the source facing. Do not move the head across the canvas; the game provides travel. Fixed scale, camera and light. Preserve a clear small silhouette, no camera movement, no text, no emitter, no character and no collision or explosion. Create one roughly 0.6-second seamless flight cycle with a matching start/end state. This is a looping visual cycle, not the projectile lifetime. Return the original video.

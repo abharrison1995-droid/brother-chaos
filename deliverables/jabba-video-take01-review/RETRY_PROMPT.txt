@@ -1,0 +1,7 @@
+Use the attached landscape Jabba reference as the EXACT first-frame composition. Keep the entire character at this small scale throughout. This is a fixed wide full-body sprite shot, not a close-up. Preserve generous magenta space above the ears, below all feet, and around the fully extended paw and tail. Do not enlarge, reframe, crop, zoom, pan or move the camera at any time. The entire creature must remain visible in EVERY frame.
+
+Animate exactly one heavy, deliberate swat facing left. Plant the supporting feet, load the shoulder and torso, draw back the attacking forepaw, deliver one fast forceful swat, follow through, then effortfully regain the original stance. All limbs must move as connected anatomy. Keep the body root in place with natural local weight shifts. Do not introduce forward travel or a second attack.
+
+Aim for 0.55 seconds of anticipation, 0.16 seconds of decisive strike and 0.65 seconds of recovery. Contact around 0.63 seconds from action start. Briefly hold the initial and final poses. If the generated video must be longer, use the extra time as still holds before/after the single complete action rather than stretching the strike or repeating it.
+
+Preserve the exact face, body shape, eyes, markings, clothing, ornaments and etched ink style of the supplied reference. Flat solid #FF00FF magenta background, fixed lighting and scale. No scenery, floor texture, opponent, particles, camera shake, dramatic blur, cutaways, text or added graphics. Return the original video file.

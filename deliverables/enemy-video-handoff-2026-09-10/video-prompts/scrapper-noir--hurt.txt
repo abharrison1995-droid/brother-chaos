@@ -1,0 +1,18 @@
+VIDEO GENERATION JOB
+Attach: sprites/scrapper-noir-CURRENT-PLACEHOLDER.png
+Save returned video as: scrapper-noir--hurt--take01.mp4
+
+COPY FROM HERE INTO YOUR VIDEO GENERATOR:
+
+Animate ONLY the single creature in the attached master image. Preserve its exact anatomy, proportions, fur markings, eyes, clothing, palette and ink texture across every frame. Treat the complete body as one coherent living creature with connected, natural movement. Do not animate separate cutout limbs or visibly hinge joints. Do not redesign it during the video.
+
+Locked side-view camera at the same angle as the attached image; maintain its facing throughout, no turns or perspective shifts. Fixed camera, scale and lighting. Full body, tail, ears, paws and extended attack silhouette remain inside the frame with generous padding. Use one flat solid magenta #FF00FF background, no gradient, floor texture, cast shadow, scenery, opponent, text, watermark or interface. Preserve existing cyan markings where present; do not add flashing effects.
+
+Movement must have believable weight: readable anticipation, decisive movement, connected body follow-through and deliberate recovery. Avoid rubbery stretching, floaty feet, camera shake, excessive motion blur, anatomy changes, extra limbs and unrequested attacks. For grounded actions keep a consistent invisible ground line. Keep the root/body position stable within the canvas; small weight shifts are welcome. Do not bake forward travel across the frame into a grounded attack or walk cycle: the game moves the actor separately.
+
+Scrapper Noir is a lean charcoal cat with cyan eyes/markings and a narrow raised tail. Keep the predatory silhouette; a fast strike can still have a deliberate tell.
+
+ACTION: A single brief hit reaction: flinch through the torso and head, compress the body slightly and brace, then return to the original ready stance. Preserve balance and silhouette. No fall, scream effect, flash, blood or attacker; do not travel backwards across the frame.
+
+TIMING: Author roughly 0.4 seconds of coherent flinch/recovery, with short still handles. This is source material; the game currently uses shorter reaction windows that will be aligned during integration.
+Show exactly one action. Hold the initial pose briefly before starting and the final pose briefly after finishing. If the available video duration is longer, put the extra time in these still holds, not extra attacks. Timings are targets; prioritise a complete coherent action and preserve the phase order. Return the full original clip for trimming and phase alignment.

@@ -1,0 +1,18 @@
+{
+  "clip_id": "jabba-idle-take01-512",
+  "animation_name": "idle",
+  "loop": true,
+  "fps": 12,
+  "cell_size": 512,
+  "columns": 8,
+  "rows": 3,
+  "key_color": [240, 29, 230],
+  "key_tolerance": 105,
+  "key_magenta_highlights": true,
+  "despill_magenta": false,
+  "crop": [240, 40, 800, 650],
+  "source_ground": [610, 650],
+  "output_ground": [256, 432],
+  "trim_start": 1.833333,
+  "trim_duration": 2.0
+}
